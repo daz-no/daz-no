@@ -1,4 +1,4 @@
-name: Update contribution snake
+name: Update contribution arcade
 
 on:
   schedule:
@@ -9,10 +9,11 @@ on:
     paths:
       - ".github/workflows/snake.yml"
       - "README.md"
-      - "scripts/frame_snake.py"
+      - "scripts/render_arcade.py"
+      - "tests/test_render_arcade.py"
 
 concurrency:
-  group: contribution-snake
+  group: contribution-arcade
   cancel-in-progress: false
 
 jobs:
@@ -23,26 +24,22 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Check out the terminal renderer
+      - name: Check out the arcade renderer
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-          sparse-checkout: scripts
+          sparse-checkout: |
+            scripts
+            tests
 
-      - name: Generate light and dark contribution snakes
-        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            .build/github-contribution-grid-snake.svg?color_snake=#2E8065&color_dots=#EBEDF0,#DDEFE7,#A8E6CF,#69B99B,#2E8065
-            .build/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#A8E6CF&color_dots=#16262B,#25483F,#3F7561,#69B99B,#A8E6CF
+      - name: Verify arcade timing and contribution handling
+        run: python3 -m unittest discover -s tests -v
 
-      - name: Frame the animations as Linux terminals
+      - name: Generate the alien attack from GitHub contributions
         env:
           PROFILE_USERNAME: ${{ github.repository_owner }}
         run: >-
-          python3 scripts/frame_snake.py
-          --source-dir .build
+          python3 scripts/render_arcade.py
           --output-dir dist
           --username "$PROFILE_USERNAME"
 
@@ -54,6 +51,6 @@ jobs:
           keep_history: true
           allow_empty_commit: false
           jekyll: false
-          commit_message: "Update contribution snake"
+          commit_message: "Update contribution arcade"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

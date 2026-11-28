@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">Ideas into code.</title>
-  <desc id="desc">A dark editorial banner with a mint accent and an abstract geometric code symbol. Build, learn, refine.</desc>
+  <desc id="desc">A dark editorial banner with a neon-blue accent and an abstract geometric code symbol. Build, learn, refine.</desc>
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" stroke="#FFFFFF" stroke-opacity=".035"/>
+      <path d="M32 0H0V32" stroke="#38D5FF" stroke-opacity=".035"/>
     </pattern>
     <clipPath id="bounds"><rect width="960" height="220" rx="16"/></clipPath>
   </defs>
   <g clip-path="url(#bounds)">
-    <rect width="960" height="220" fill="#111A20"/>
+    <rect width="960" height="220" fill="#050D1C"/>
     <rect x="600" width="360" height="220" fill="url(#grid)"/>
-    <path d="M40 48H68" stroke="#A8E6CF" stroke-width="3"/>
-    <text x="40" y="119" fill="#F2F5F3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.8">Ideas into code.</text>
-    <text x="43" y="167" fill="#A8B7BD" font-family="Consolas, monospace" font-size="13" letter-spacing="2.2">BUILD. LEARN. REFINE.</text>
+    <path d="M40 48H68" stroke="#38D5FF" stroke-width="3"/>
+    <text x="40" y="119" fill="#38D5FF" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.8">Ideas into code.</text>
+    <text x="43" y="167" fill="#72CFFF" font-family="Consolas, monospace" font-size="13" letter-spacing="2.2">BUILD. LEARN. REFINE.</text>
     <g transform="translate(770 110)">
-      <rect x="-65" y="-65" width="130" height="130" rx="24" transform="rotate(-16)" stroke="#A8E6CF" stroke-opacity=".18"/>
-      <rect x="-55" y="-55" width="110" height="110" rx="20" transform="rotate(12)" fill="#16262B" stroke="#A8E6CF" stroke-opacity=".45"/>
-      <path d="M-22-16L-39 0L-22 16M22-16L39 0L22 16M9-25L-9 25" stroke="#A8E6CF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="83" cy="-62" r="4" fill="#A8E6CF"/>
-      <circle cx="-83" cy="62" r="3" fill="#A8E6CF" fill-opacity=".5"/>
+      <rect x="-65" y="-65" width="130" height="130" rx="24" transform="rotate(-16)" stroke="#38D5FF" stroke-opacity=".18"/>
+      <rect x="-55" y="-55" width="110" height="110" rx="20" transform="rotate(12)" fill="#0B213C" stroke="#38D5FF" stroke-opacity=".45"/>
+      <path d="M-22-16L-39 0L-22 16M22-16L39 0L22 16M9-25L-9 25" stroke="#38D5FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="83" cy="-62" r="4" fill="#38D5FF"/>
+      <circle cx="-83" cy="62" r="3" fill="#38D5FF" fill-opacity=".5"/>
     </g>
-    <path d="M40 219H920" stroke="#A8E6CF" stroke-opacity=".12"/>
+    <path d="M40 219H920" stroke="#38D5FF" stroke-opacity=".12"/>
   </g>
 </svg>
