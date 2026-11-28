@@ -244,9 +244,8 @@ def main():
     args = parser.parse_args()
     days = validate_days(json.loads(args.calendar_json.read_text())) if args.calendar_json else fetch_days(args.username)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    # Preserve the existing published URLs so the profile never points at missing files.
     for theme, suffix in (("light", ""), ("dark", "-dark")):
-        path = args.output_dir / f"github-contribution-grid-snake{suffix}.svg"
+        path = args.output_dir / f"contribution-invaders{suffix}.svg"
         ET.ElementTree(render(days, args.username, theme)).write(path, encoding="utf-8", xml_declaration=True)
         print(f"Created {path}")
 

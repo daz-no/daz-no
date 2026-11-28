@@ -80,12 +80,12 @@ I build practical software and learn by making things. My work spans backend API
 
 ## <img src="./assets/activity-heading.svg" alt="Contribution activity" width="380" />
 
-<!-- Generated daily by .github/workflows/snake.yml and scripts/render_arcade.py. -->
+<!-- Generated daily by .github/workflows/contributions.yml and scripts/render_arcade.py. -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/github-contribution-grid-snake-dark.svg?arcade=1" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/github-contribution-grid-snake.svg?arcade=1" />
-    <img src="https://raw.githubusercontent.com/daz-no/daz-no/output/github-contribution-grid-snake.svg?arcade=1" alt="Neon-blue alien ship moving vertically and shooting my GitHub contributions" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg" />
+    <img src="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg" alt="Neon-blue alien ship moving vertically and shooting my GitHub contributions" width="100%" />
   </picture>
 </div>
 

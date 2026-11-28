@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/snake.yml"
+      - ".github/workflows/contributions.yml"
       - "README.md"
       - "scripts/render_arcade.py"
       - "tests/test_render_arcade.py"
