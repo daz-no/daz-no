@@ -37,7 +37,8 @@ class ArcadeTests(unittest.TestCase):
         shots, hits = arcade.attack_plan(cells)
         self.assertTrue(hits)
         self.assertTrue(any(shot["cell"] is None for shot in shots))
-        self.assertEqual(len(hits), sum(shot["cell"] is not None for shot in shots))
+        self.assertEqual(sum(len(events) for events in hits.values()),
+                         sum(shot["cell"] is not None for shot in shots))
         for shot in shots:
             self.assertAlmostEqual(shot["y"], arcade.ship_y(shot["fire"]))
             self.assertLess(shot["fire"], shot["end"])
@@ -45,7 +46,7 @@ class ArcadeTests(unittest.TestCase):
             if shot["cell"]:
                 cell = shot["cell"]
                 self.assertGreater(cell["level"], 0)
-                self.assertEqual(hits[cell["date"]], shot["end"])
+                self.assertIn(shot["end"], [time for time, _ in hits[cell["date"]]])
                 y = shot["y"] + shot["dy"]
                 cell_y = arcade.GRID_Y + cell["row"] * arcade.ROW_STEP
                 self.assertGreaterEqual(y, cell_y - 1)
@@ -62,10 +63,37 @@ class ArcadeTests(unittest.TestCase):
         self.assertEqual([(s["fire"], s["y"]) for s in empty_shots],
                          [(s["fire"], s["y"]) for s in dense_shots])
         self.assertEqual(len(empty_shots) % arcade.BURST_SIZE, 0)
-        self.assertGreater(len(empty_shots) / arcade.DURATION, 5)
+        self.assertGreaterEqual(len(empty_shots) / arcade.DURATION, 9)
+        for previous, current in zip(empty_shots, empty_shots[1:]):
+            self.assertGreaterEqual(current["fire"] - previous["fire"], .1 - 1e-9)
         for i in range(1, arcade.BURST_SIZE):
             self.assertAlmostEqual(empty_shots[i]["fire"] - empty_shots[i-1]["fire"],
                                    arcade.BURST_SPACING)
+
+    def test_each_activity_level_requires_exactly_its_level_in_hits(self):
+        for level in range(1, 5):
+            with self.subTest(level=level):
+                cell = {"date": "2026-01-01", "level": level, "column": 5, "row": 0}
+                shots, hits = arcade.attack_plan([cell])
+                self.assertEqual([remaining for _, remaining in hits[cell["date"]]],
+                                 list(range(level - 1, -1, -1)))
+                self.assertEqual(sum(shot["cell"] is not None for shot in shots), level)
+
+    def test_damage_colors_step_down_without_changing_underlying_history(self):
+        days = calendar()
+        for day in days:
+            day["level"] = 0
+        days[0]["level"] = 4
+        # First date is Wednesday, so the saucer can hit this close cell repeatedly.
+        svg = arcade.render(days, "daz-no", "dark")
+        css = svg.find(f"{{{arcade.SVG}}}style").text
+        name = "day-" + days[0]["date"]
+        damage_css = css.split("@keyframes " + name + "{", 1)[1].split("@keyframes", 1)[0]
+        for color in arcade.PALETTES["dark"]:
+            self.assertIn(color, damage_css)
+        self.assertEqual(days[0]["level"], 4)
+        self.assertEqual(arcade.DURATION, 32)
+        self.assertLess(arcade.LASER_SPEED, 1150)
 
     def test_smooth_patrol_has_no_jump_or_pause_at_the_loop_boundary(self):
         self.assertAlmostEqual(arcade.ship_y(0), arcade.ship_y(arcade.DURATION))

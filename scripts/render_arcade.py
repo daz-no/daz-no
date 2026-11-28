@@ -15,8 +15,8 @@ SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
 GRID_X, GRID_Y, COLUMN_STEP, ROW_STEP, CELL = 72, 32, 16, 16, 12
 SHIP_X, MUZZLE_X = 28, 45
-DURATION, PATROL_PERIOD, LASER_SPEED = 16.0, 3.2, 1150.0
-BURST_PERIOD, BURST_SPACING, BURST_SIZE = 0.64, 0.085, 4
+DURATION, PATROL_PERIOD, LASER_SPEED = 32.0, 3.2, 650.0
+BURST_PERIOD, BURST_SPACING, BURST_SIZE = 0.4, 0.1, 4
 PALETTES = {
     "dark": ("#1C2128", "#073958", "#086B9E", "#0DA2DB", "#20B7E8"),
     "light": ("#EBEDF0", "#C4EAFF", "#7DD7FF", "#28B8F2", "#0089D0"),
@@ -88,14 +88,14 @@ def ship_y(seconds):
 
 
 def attack_plan(cells):
-    """Fire untargeted four-shot bursts; only real geometric collisions clear cells."""
+    """Fire untargeted four-shot bursts; collisions deal one damage to cells with 1–4 health."""
     width = GRID_X + (max(cell["column"] for cell in cells) + 1) * COLUMN_STEP + 24
     active = sorted((cell for cell in cells if cell["level"]), key=lambda cell: cell["column"])
     shots, hits = [], {}
     burst = 0
     while True:
         start = 0.12 + burst * BURST_PERIOD
-        if start + (BURST_SIZE - 1) * BURST_SPACING > DURATION - 1.5:
+        if start + (BURST_SIZE - 1) * BURST_SPACING > DURATION * .96 - (width - MUZZLE_X) / LASER_SPEED - .2:
             break
         for offset in range(BURST_SIZE):
             index = len(shots)
@@ -108,13 +108,15 @@ def attack_plan(cells):
             for cell in active:
                 x = GRID_X + cell["column"] * COLUMN_STEP + CELL / 2
                 arrival = fire + (x - MUZZLE_X) / LASER_SPEED
-                if hits.get(cell["date"], math.inf) <= arrival:
+                damage = hits.get(cell["date"], [])
+                if len(damage) >= cell["level"] and damage[-1][0] <= arrival:
                     continue
                 ray_y = y + slope * (x - MUZZLE_X)
                 cell_y = GRID_Y + cell["row"] * ROW_STEP
                 if cell_y - 1 <= ray_y <= cell_y + CELL + 1:
                     target, end_x = cell, x
-                    hits[cell["date"]] = arrival
+                    remaining = cell["level"] - len(damage) - 1
+                    hits.setdefault(cell["date"], []).append((arrival, remaining))
                     break
             travel = end_x - MUZZLE_X
             shots.append({"fire": fire, "end": fire + travel / LASER_SPEED,
@@ -134,12 +136,13 @@ def render(days, username, theme):
     root = ET.Element(f"{{{SVG}}}svg", {
         "width": str(width), "height": str(height), "viewBox": f"0 0 {width} {height}",
         "role": "img", "aria-labelledby": "arcade-title arcade-description",
-        "data-renderer": "minimal-bursts-v2",
+        "data-renderer": "level-damage-v3",
     })
     add(root, "title", f"{username}'s contribution invaders", id="arcade-title")
     add(root, "desc", "A tiny alien saucer glides smoothly up and down beside the real GitHub "
-        "contribution grid, firing rapid four-shot bursts. Some shots miss; cells clear only "
-        "on impact. The animation loops every 16 seconds. Contribution data refreshes daily.",
+        "contribution grid, firing up to ten slower shots per second. Cells take one to four "
+        "hits according to activity level, visibly dimming with each hit. The animation "
+        "loops every 32 seconds. Contribution data refreshes daily.",
         id="arcade-description")
     css = [
         f".loop{{animation-duration:{DURATION}s;animation-timing-function:linear;animation-iteration-count:infinite}}",
@@ -160,12 +163,17 @@ def render(days, username, theme):
                    width=CELL, height=CELL, rx=1.5, fill=levels[cell["level"]])
         add(node, "title", f"{cell['date']}: GitHub activity level {cell['level']} of 4")
         if cell["date"] in hits:
-            hit = hits[cell["date"]]
             name = "day-" + cell["date"]
             node.set("class", "loop target")
             node.set("style", f"animation-name:{name}")
-            css.append(f"@keyframes {name}{{0%,{percent(hit - .005)}{{fill:{levels[cell['level']]}}}"
-                       f"{percent(hit)},96%{{fill:{levels[0]}}}100%{{fill:{levels[cell['level']]}}}}}")
+            frames = [f"0%{{fill:{levels[cell['level']]}}}"]
+            previous = cell["level"]
+            for hit, remaining in hits[cell["date"]]:
+                frames.append(f"{percent(hit - .005)}{{fill:{levels[previous]}}}")
+                frames.append(f"{percent(hit)}{{fill:{levels[remaining]}}}")
+                previous = remaining
+            frames.append(f"96%{{fill:{levels[previous]}}}100%{{fill:{levels[cell['level']]}}}")
+            css.append(f"@keyframes {name}{{" + "".join(frames) + "}")
 
     ship = add(root, "g", transform=f"translate({SHIP_X} {ship_y(0)})")
     flight = add(ship, "g", id="alien-flight")
