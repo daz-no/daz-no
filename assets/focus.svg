@@ -7,6 +7,6 @@
     @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
   </style>
   <rect width="560" height="40" rx="8" fill="#050D1C" />
-  <text x="270" y="25" text-anchor="middle" fill="#38D5FF" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Backend development · Web applications · Linux tooling</text>
-  <path class="cursor" d="M466 15V27" stroke="#38D5FF" stroke-width="2" />
+  <text x="270" y="25" text-anchor="middle" fill="#20B7E8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Backend development · Web applications · Linux tooling</text>
+  <path class="cursor" d="M466 15V27" stroke="#20B7E8" stroke-width="2" />
 </svg>
