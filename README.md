@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/profile-banner.svg" alt="Ideas into code. Build, learn, refine." width="100%" />
+<img src="./assets/profile-banner.svg" alt="Ideas into code. Build, break, learn, refine." width="100%" />
 
 <h1><img src="./assets/intro.svg" alt="Hi, I'm Sathnuwan Dassana." width="680" /></h1>
 
