@@ -15,21 +15,9 @@
 
 ## <img src="./assets/about-heading.svg" alt="About me" width="180" />
 
-I build practical software and learn by making things. My work spans backend APIs, web applications, and Linux tools that make everyday tasks easier.
-
-- **Backend development** — building a library API with Java, Spring Boot, Spring Data JPA, and MySQL.
-- **Web applications** — creating a recipe-sharing platform with PHP, Tailwind CSS, and JavaScript.
-- **Linux tooling** — automating Valheim server installation, management, and backups with Bash and systemd.
-- **Exploring further** — ESP32 flight-controller firmware and GNOME Shell extensions through forked projects.
+I enjoy experimenting and building practical software, learning by making and breaking things along the way. My work spans UI/UX design, backend APIs, and web applications, and I spend much of my time exploring different Linux tools and features.
 
 ## <img src="./assets/stack-heading.svg" alt="Tech stack" width="210" />
-
-<!-- Technologies below are present in my public GitHub repositories.
-     Backend: daz-no/library-api (pom.xml, compose.yaml).
-     Web: daz-no/blog (README.md, package.json, public/).
-     Linux: daz-no/valheim-server-installer (install.sh, lib/, systemd/).
-     Embedded exploration: daz-no/esp32-flight-controller (fork; platformio.ini, firmware/).
--->
 
 **Languages**
 
@@ -66,16 +54,6 @@ I build practical software and learn by making things. My work spans backend API
   <img src="./assets/badges/ubuntu.svg" alt="Ubuntu" />
   <img src="./assets/badges/systemd.svg" alt="systemd" />
   <img src="./assets/badges/git.svg" alt="Git" />
-</p>
-
-**Embedded exploration**
-
-<p>
-  <img src="./assets/badges/cpp.svg" alt="C++" />
-  <img src="./assets/badges/esp32.svg" alt="ESP32" />
-  <img src="./assets/badges/arduino.svg" alt="Arduino" />
-  <img src="./assets/badges/platformio.svg" alt="PlatformIO" />
-  <img src="./assets/badges/freertos.svg" alt="FreeRTOS" />
 </p>
 
 ## <img src="./assets/activity-heading.svg" alt="Contribution activity" width="380" />
