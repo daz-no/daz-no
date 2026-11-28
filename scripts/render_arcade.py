@@ -15,7 +15,10 @@ SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
 GRID_X, GRID_Y, COLUMN_STEP, ROW_STEP, CELL = 72, 32, 16, 16, 12
 SHIP_X, MUZZLE_X = 28, 45
-PATROL_PERIOD, LASER_SPEED, SHOT_INTERVAL = 30, 450.0, 0.2
+# Manual tuning: longer patrol = slower ship; lower laser speed = slower bullets.
+PATROL_PERIOD = 30.0  # Seconds per complete up-and-down patrol.
+LASER_SPEED = 450.0  # Pixels per second.
+SHOT_INTERVAL = 0.2  # Seconds between shots (five per second).
 MAX_SHOTS = 20000
 PALETTES = {
     "dark": ("#1C2128", "#073958", "#086B9E", "#0DA2DB", "#20B7E8"),
