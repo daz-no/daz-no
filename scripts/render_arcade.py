@@ -15,8 +15,8 @@ SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
 GRID_X, GRID_Y, COLUMN_STEP, ROW_STEP, CELL = 72, 32, 16, 16, 12
 SHIP_X, MUZZLE_X = 28, 45
-DURATION, PATROL_PERIOD, LASER_SPEED = 32.0, 3.2, 650.0
-BURST_PERIOD, BURST_SPACING, BURST_SIZE = 0.4, 0.1, 4
+PATROL_PERIOD, LASER_SPEED, SHOT_INTERVAL = 4.8, 450.0, 0.2
+MAX_SHOTS = 20000
 PALETTES = {
     "dark": ("#1C2128", "#073958", "#086B9E", "#0DA2DB", "#20B7E8"),
     "light": ("#EBEDF0", "#C4EAFF", "#7DD7FF", "#28B8F2", "#0089D0"),
@@ -88,46 +88,48 @@ def ship_y(seconds):
 
 
 def attack_plan(cells):
-    """Fire untargeted four-shot bursts; collisions deal one damage to cells with 1–4 health."""
+    """Fire five slow shots per second until every active cell takes its full damage."""
     width = GRID_X + (max(cell["column"] for cell in cells) + 1) * COLUMN_STEP + 24
     active = sorted((cell for cell in cells if cell["level"]), key=lambda cell: cell["column"])
     shots, hits = [], {}
-    burst = 0
-    while True:
-        start = 0.12 + burst * BURST_PERIOD
-        if start + (BURST_SIZE - 1) * BURST_SPACING > DURATION * .96 - (width - MUZZLE_X) / LASER_SPEED - .2:
-            break
-        for offset in range(BURST_SIZE):
-            index = len(shots)
-            fire = start + offset * BURST_SPACING
-            y = ship_y(fire)
-            # A little free-fire spread, independent of activity or target positions.
-            slope = math.sin(index * 2.399963) * 0.028
-            end_x = width - 8
-            target = None
-            for cell in active:
-                x = GRID_X + cell["column"] * COLUMN_STEP + CELL / 2
-                arrival = fire + (x - MUZZLE_X) / LASER_SPEED
-                damage = hits.get(cell["date"], [])
-                if len(damage) >= cell["level"] and damage[-1][0] <= arrival:
-                    continue
-                ray_y = y + slope * (x - MUZZLE_X)
-                cell_y = GRID_Y + cell["row"] * ROW_STEP
-                if cell_y - 1 <= ray_y <= cell_y + CELL + 1:
-                    target, end_x = cell, x
-                    remaining = cell["level"] - len(damage) - 1
-                    hits.setdefault(cell["date"], []).append((arrival, remaining))
-                    break
-            travel = end_x - MUZZLE_X
-            shots.append({"fire": fire, "end": fire + travel / LASER_SPEED,
-                          "y": y, "dx": travel, "dy": slope * travel, "cell": target})
-        burst += 1
-    return shots, hits
+    health = {cell["date"]: cell["level"] for cell in active}
+    empty_round = 2 * PATROL_PERIOD
+    for index in range(MAX_SHOTS):
+        fire = 0.12 + index * SHOT_INTERVAL
+        if not active and fire + (width - MUZZLE_X) / LASER_SPEED + .2 >= empty_round:
+            return shots, hits, empty_round
+        y = ship_y(fire)
+        # Free-fire spread stays independent of target locations.
+        slope = math.sin(index * 2.399963) * 0.028
+        end_x = width - 8
+        target = None
+        for cell in active:
+            if not health[cell["date"]]:
+                continue
+            x = GRID_X + cell["column"] * COLUMN_STEP + CELL / 2
+            arrival = fire + (x - MUZZLE_X) / LASER_SPEED
+            ray_y = y + slope * (x - MUZZLE_X)
+            cell_y = GRID_Y + cell["row"] * ROW_STEP
+            if cell_y - 1 <= ray_y <= cell_y + CELL + 1:
+                target, end_x = cell, x
+                health[cell["date"]] -= 1
+                hits.setdefault(cell["date"], []).append((arrival, health[cell["date"]]))
+                break
+        travel = end_x - MUZZLE_X
+        shots.append({"fire": fire, "end": fire + travel / LASER_SPEED,
+                      "y": y, "dx": travel, "dy": slope * travel, "cell": target})
+        if active and not any(health.values()):
+            # Wait for the final in-flight hit, then finish this smooth patrol.
+            # The loop length follows completion, rather than a fixed timer.
+            finish = max(shot["end"] for shot in shots) + .2
+            duration = math.ceil(finish / PATROL_PERIOD) * PATROL_PERIOD
+            return shots, hits, duration
+    raise ValueError("Unable to clear every active day; refusing to publish an incomplete round")
 
 
 def render(days, username, theme):
     cells = cells_for(days)
-    shots, hits = attack_plan(cells)
+    shots, hits, duration = attack_plan(cells)
     width = GRID_X + (max(cell["column"] for cell in cells) + 1) * COLUMN_STEP + 24
     height = GRID_Y * 2 + 7 * ROW_STEP
     levels = PALETTES[theme]
@@ -136,19 +138,19 @@ def render(days, username, theme):
     root = ET.Element(f"{{{SVG}}}svg", {
         "width": str(width), "height": str(height), "viewBox": f"0 0 {width} {height}",
         "role": "img", "aria-labelledby": "arcade-title arcade-description",
-        "data-renderer": "level-damage-v3",
+        "data-renderer": "clear-reset-v4",
     })
     add(root, "title", f"{username}'s contribution invaders", id="arcade-title")
     add(root, "desc", "A tiny alien saucer glides smoothly up and down beside the real GitHub "
-        "contribution grid, firing up to ten slower shots per second. Cells take one to four "
-        "hits according to activity level, visibly dimming with each hit. The animation "
-        "loops every 32 seconds. Contribution data refreshes daily.",
+        "contribution grid, firing five slow shots per second. Cells take one to four "
+        "hits according to activity level, visibly dimming with each hit. The grid resets "
+        "after every active tile is destroyed. Contribution data refreshes daily.",
         id="arcade-description")
     css = [
-        f".loop{{animation-duration:{DURATION}s;animation-timing-function:linear;animation-iteration-count:infinite}}",
+        f".loop{{animation-duration:{duration}s;animation-timing-function:linear;animation-iteration-count:infinite}}",
         f"#alien-flight{{animation:ship-patrol {PATROL_PERIOD}s linear infinite}}",
     ]
-    percent = lambda seconds: f"{100 * seconds / DURATION:.5f}%"
+    percent = lambda seconds: f"{100 * seconds / duration:.5f}%"
     # Dense cosine samples keep the visual muzzle position within .04px of the model.
     patrol = "".join(
         f"{100 * i / 80:g}%{{transform:translateY({ship_y(PATROL_PERIOD * i / 80) - ship_y(0):.4f}px)}}"
@@ -172,7 +174,7 @@ def render(days, username, theme):
                 frames.append(f"{percent(hit - .005)}{{fill:{levels[previous]}}}")
                 frames.append(f"{percent(hit)}{{fill:{levels[remaining]}}}")
                 previous = remaining
-            frames.append(f"96%{{fill:{levels[previous]}}}100%{{fill:{levels[cell['level']]}}}")
+            frames.append(f"99.99999%{{fill:{levels[previous]}}}100%{{fill:{levels[cell['level']]}}}")
             css.append(f"@keyframes {name}{{" + "".join(frames) + "}")
 
     ship = add(root, "g", transform=f"translate({SHIP_X} {ship_y(0)})")
