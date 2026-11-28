@@ -34,47 +34,84 @@ class ArcadeTests(unittest.TestCase):
 
     def test_hits_are_real_collisions_and_some_shots_miss(self):
         cells = arcade.cells_for(arcade.validate_days(calendar()))
-        shots, hits = arcade.attack_plan(cells)
+        shots, hits, duration = arcade.attack_plan(cells)
         self.assertTrue(hits)
         self.assertTrue(any(shot["cell"] is None for shot in shots))
-        self.assertEqual(len(hits), sum(shot["cell"] is not None for shot in shots))
+        self.assertEqual(sum(len(events) for events in hits.values()),
+                         sum(shot["cell"] is not None for shot in shots))
         for shot in shots:
             self.assertAlmostEqual(shot["y"], arcade.ship_y(shot["fire"]))
             self.assertLess(shot["fire"], shot["end"])
-            self.assertLess(shot["end"] + .12, arcade.DURATION * .96)
+            self.assertLess(shot["end"] + .12, duration)
             if shot["cell"]:
                 cell = shot["cell"]
                 self.assertGreater(cell["level"], 0)
-                self.assertEqual(hits[cell["date"]], shot["end"])
+                self.assertIn(shot["end"], [time for time, _ in hits[cell["date"]]])
                 y = shot["y"] + shot["dy"]
                 cell_y = arcade.GRID_Y + cell["row"] * arcade.ROW_STEP
                 self.assertGreaterEqual(y, cell_y - 1)
                 self.assertLessEqual(y, cell_y + arcade.CELL + 1)
 
-    def test_four_shot_bursts_and_motion_are_independent_of_targets(self):
+    def test_five_shots_per_second_and_motion_are_independent_of_targets(self):
         empty, dense = calendar(), calendar()
         for cell in empty:
             cell["level"] = 0
         for cell in dense:
             cell["level"] = 4
-        empty_shots, _ = arcade.attack_plan(arcade.cells_for(empty))
-        dense_shots, _ = arcade.attack_plan(arcade.cells_for(dense))
+        empty_shots, _, _ = arcade.attack_plan(arcade.cells_for(empty))
+        dense_shots, _, _ = arcade.attack_plan(arcade.cells_for(dense))
         self.assertEqual([(s["fire"], s["y"]) for s in empty_shots],
-                         [(s["fire"], s["y"]) for s in dense_shots])
-        self.assertEqual(len(empty_shots) % arcade.BURST_SIZE, 0)
-        self.assertGreater(len(empty_shots) / arcade.DURATION, 5)
-        for i in range(1, arcade.BURST_SIZE):
-            self.assertAlmostEqual(empty_shots[i]["fire"] - empty_shots[i-1]["fire"],
-                                   arcade.BURST_SPACING)
+                         [(s["fire"], s["y"]) for s in dense_shots[:len(empty_shots)]])
+        for previous, current in zip(dense_shots, dense_shots[1:]):
+            self.assertAlmostEqual(current["fire"] - previous["fire"], .2)
+        self.assertGreater(arcade.PATROL_PERIOD, 3.2)
+        self.assertLess(arcade.LASER_SPEED, 650)
+
+    def test_each_activity_level_requires_exactly_its_level_in_hits(self):
+        for level in range(1, 5):
+            with self.subTest(level=level):
+                cell = {"date": "2026-01-01", "level": level, "column": 5, "row": 0}
+                shots, hits, duration = arcade.attack_plan([cell])
+                self.assertEqual([remaining for _, remaining in hits[cell["date"]]],
+                                 list(range(level - 1, -1, -1)))
+                self.assertEqual(sum(shot["cell"] is not None for shot in shots), level)
+
+    def test_damage_colors_step_down_without_changing_underlying_history(self):
+        days = calendar()
+        for day in days:
+            day["level"] = 0
+        days[0]["level"] = 4
+        # First date is Wednesday, so the saucer can hit this close cell repeatedly.
+        svg = arcade.render(days, "daz-no", "dark")
+        css = svg.find(f"{{{arcade.SVG}}}style").text
+        name = "day-" + days[0]["date"]
+        damage_css = css.split("@keyframes " + name + "{", 1)[1].split("@keyframes", 1)[0]
+        for color in arcade.PALETTES["dark"]:
+            self.assertIn(color, damage_css)
+        self.assertEqual(days[0]["level"], 4)
+        self.assertLess(arcade.LASER_SPEED, 1150)
 
     def test_smooth_patrol_has_no_jump_or_pause_at_the_loop_boundary(self):
-        self.assertAlmostEqual(arcade.ship_y(0), arcade.ship_y(arcade.DURATION))
+        self.assertAlmostEqual(arcade.ship_y(0), arcade.ship_y(2 * arcade.PATROL_PERIOD))
         self.assertAlmostEqual(arcade.ship_y(arcade.PATROL_PERIOD / 2) - arcade.ship_y(0),
                                6 * arcade.ROW_STEP)
         self.assertLess(abs(arcade.ship_y(.001) - arcade.ship_y(0)), .001)
         self.assertLess(abs(arcade.ship_y(arcade.PATROL_PERIOD - .001) - arcade.ship_y(0)), .001)
         self.assertGreater(arcade.ship_y(.5), arcade.ship_y(.4))
-        self.assertLess(arcade.ship_y(2.5), arcade.ship_y(2.4))
+        self.assertLess(arcade.ship_y(3.6), arcade.ship_y(3.5))
+
+    def test_round_waits_for_every_tile_to_break_and_finishes_on_a_smooth_patrol(self):
+        cells = arcade.cells_for(arcade.validate_days(calendar()))
+        shots, hits, duration = arcade.attack_plan(cells)
+        active = [cell for cell in cells if cell["level"]]
+        self.assertEqual(set(hits), {cell["date"] for cell in active})
+        for cell in active:
+            self.assertEqual(len(hits[cell["date"]]), cell["level"])
+            self.assertEqual(hits[cell["date"]][-1][1], 0)
+        last_impact = max(events[-1][0] for events in hits.values())
+        self.assertGreater(duration, last_impact)
+        self.assertLessEqual(duration - max(s["end"] for s in shots), arcade.PATROL_PERIOD + .2)
+        self.assertAlmostEqual(arcade.ship_y(0), arcade.ship_y(duration))
 
     def test_sunday_alignment_keeps_dates_in_the_correct_row(self):
         days = arcade.validate_days(calendar())
@@ -87,7 +124,7 @@ class ArcadeTests(unittest.TestCase):
         days = calendar()
         for day in days:
             day["level"] = 0
-        shots, hits = arcade.attack_plan(arcade.cells_for(days))
+        shots, hits, duration = arcade.attack_plan(arcade.cells_for(days))
         self.assertTrue(shots)
         self.assertFalse(hits)
         self.assertTrue(all(shot["cell"] is None for shot in shots))
@@ -112,12 +149,12 @@ class ArcadeTests(unittest.TestCase):
                 svg = arcade.render(days, "daz-no", theme)
                 grid = svg.find(f"{{{arcade.SVG}}}g[@id='contribution-grid']")
                 self.assertEqual(len(grid), len(days))
-                shots, _ = arcade.attack_plan(arcade.cells_for(days))
+                shots, _, duration = arcade.attack_plan(arcade.cells_for(days))
                 self.assertEqual(len(svg.findall(".//*[@class='loop laser']")), len(shots))
                 css = svg.find(f"{{{arcade.SVG}}}style").text
                 self.assertIn("prefers-reduced-motion:reduce", css)
                 self.assertIn("animation:none!important", css)
-                self.assertIn("96%{fill:", css)  # Cleared cells restore before the next loop.
+                self.assertIn("99.99999%{fill:", css)  # Cleared cells restore before the next loop.
                 self.assertFalse(svg.findall(f".//{{{arcade.SVG}}}text"))
                 self.assertFalse(svg.findall(f"./{{{arcade.SVG}}}rect"))  # Transparent, no frame or panel.
                 self.assertFalse(svg.findall(f".//{{{arcade.SVG}}}script"))

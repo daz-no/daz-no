@@ -83,9 +83,9 @@ I build practical software and learn by making things. My work spans backend API
 <!-- Generated daily by .github/workflows/contributions.yml and scripts/render_arcade.py. -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders-dark.svg?style=minimal-v2" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=minimal-v2" />
-    <img src="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=minimal-v2" alt="Tiny blue alien ship gliding and firing rapid bursts across my GitHub contributions" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders-dark.svg?style=clear-reset-v4" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=clear-reset-v4" />
+    <img src="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=clear-reset-v4" alt="Tiny blue alien ship gliding and firing rapid bursts across my GitHub contributions" width="100%" />
   </picture>
 </div>
 
