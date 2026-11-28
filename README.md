@@ -80,12 +80,12 @@ I build practical software and learn by making things. My work spans backend API
 
 ## Contribution activity
 
-<!-- Generated daily by .github/workflows/snake.yml after its first successful run. -->
+<!-- Generated daily by .github/workflows/snake.yml and scripts/frame_snake.py. -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/github-contribution-grid-snake.svg" />
-    <img src="https://raw.githubusercontent.com/daz-no/daz-no/output/github-contribution-grid-snake.svg" alt="Animated snake eating my GitHub contributions" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/github-contribution-grid-snake-dark.svg?terminal=1" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/github-contribution-grid-snake.svg?terminal=1" />
+    <img src="https://raw.githubusercontent.com/daz-no/daz-no/output/github-contribution-grid-snake.svg?terminal=1" alt="Linux-style terminal with an animated snake eating my GitHub contributions" width="100%" />
   </picture>
 </div>
 
