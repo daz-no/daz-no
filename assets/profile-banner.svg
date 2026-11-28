@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">Ideas into code.</title>
-  <desc id="desc">A dark editorial banner with a neon-blue accent and an abstract geometric code symbol. Build, learn, refine.</desc>
+  <title id="title">Ideas into code. Build. Break. Learn. Refine.</title>
+  <desc id="desc">A dark editorial banner with a neon-blue accent and an abstract geometric code symbol. Build, break, learn, refine.</desc>
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M32 0H0V32" stroke="#20B7E8" stroke-opacity=".035"/>
@@ -12,7 +12,7 @@
     <rect x="600" width="360" height="220" fill="url(#grid)"/>
     <path d="M40 48H68" stroke="#20B7E8" stroke-width="3"/>
     <text x="40" y="119" fill="#20B7E8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.8">Ideas into code.</text>
-    <text x="43" y="167" fill="#5AB6E5" font-family="Consolas, monospace" font-size="13" letter-spacing="2.2">BUILD. LEARN. REFINE.</text>
+    <text x="43" y="167" fill="#5AB6E5" font-family="Consolas, monospace" font-size="13" letter-spacing="2.2">BUILD. BREAK. LEARN. REFINE.</text>
     <g transform="translate(770 110)">
       <rect x="-65" y="-65" width="130" height="130" rx="24" transform="rotate(-16)" stroke="#20B7E8" stroke-opacity=".18"/>
       <rect x="-55" y="-55" width="110" height="110" rx="20" transform="rotate(12)" fill="#0B213C" stroke="#20B7E8" stroke-opacity=".45"/>

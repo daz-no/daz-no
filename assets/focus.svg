@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="40" viewBox="0 0 560 40" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">Backend development · Web applications · Linux tooling</title>
+  <title id="title">UI/UX design · Backend APIs · Web applications · Linux</title>
   <desc id="desc">A neon-blue subtitle with a gently blinking terminal cursor, matching the profile banner.</desc>
   <style>
     .cursor { animation: blink 1.4s step-end infinite; }
@@ -7,6 +7,6 @@
     @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
   </style>
   <rect width="560" height="40" rx="8" fill="#050D1C" />
-  <text x="270" y="25" text-anchor="middle" fill="#20B7E8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Backend development · Web applications · Linux tooling</text>
+  <text x="270" y="25" text-anchor="middle" fill="#20B7E8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">UI/UX design · Backend APIs · Web applications · Linux</text>
   <path class="cursor" d="M466 15V27" stroke="#20B7E8" stroke-width="2" />
 </svg>

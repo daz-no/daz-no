@@ -1,35 +1,23 @@
 <div align="center">
 
-<img src="./assets/profile-banner.svg" alt="Ideas into code. Build, learn, refine." width="100%" />
+<img src="./assets/profile-banner.svg?v=classic-text-1" alt="Ideas into code. Build. Break. Learn. Refine." width="100%" />
 
-<h1><img src="./assets/intro.svg" alt="Hi, I'm Sathnuwan Dassana." width="680" /></h1>
+<h1><img src="./assets/intro.svg?v=classic-text-1" alt="Hi, I'm Sathnuwan Dassana." width="680" /></h1>
 
-<img src="./assets/focus.svg" alt="Backend development · Web applications · Linux tooling" width="560" />
+<img src="./assets/focus.svg?v=classic-text-1" alt="UI/UX design · Backend APIs · Web applications · Linux" width="560" />
 
 <p>
-  <a href="https://github.com/daz-no?tab=repositories"><img src="./assets/badges/explore-my-repositories.svg" alt="Explore my repositories" /></a>
-  <a href="https://github.com/daz-no?tab=overview"><img src="./assets/badges/follow-my-work-on-github.svg" alt="Follow my work on GitHub" /></a>
+  <a href="https://github.com/daz-no?tab=repositories"><img src="./assets/badges/explore-my-repositories.svg?v=classic-text-1" alt="Explore my repositories" /></a>
+  <a href="https://github.com/daz-no?tab=overview"><img src="./assets/badges/follow-my-work-on-github.svg?v=classic-text-1" alt="Follow my work on GitHub" /></a>
 </p>
 
 </div>
 
-## <img src="./assets/about-heading.svg" alt="About me" width="180" />
+## <img src="./assets/about-heading.svg?v=classic-text-1" alt="About me" width="180" />
 
-I build practical software and learn by making things. My work spans backend APIs, web applications, and Linux tools that make everyday tasks easier.
+I enjoy experimenting and building practical software, learning by making and breaking things along the way. My work spans UI/UX design, backend APIs, and web applications, and I spend much of my time exploring different Linux tools and features.
 
-- **Backend development** — building a library API with Java, Spring Boot, Spring Data JPA, and MySQL.
-- **Web applications** — creating a recipe-sharing platform with PHP, Tailwind CSS, and JavaScript.
-- **Linux tooling** — automating Valheim server installation, management, and backups with Bash and systemd.
-- **Exploring further** — ESP32 flight-controller firmware and GNOME Shell extensions through forked projects.
-
-## <img src="./assets/stack-heading.svg" alt="Tech stack" width="210" />
-
-<!-- Technologies below are present in my public GitHub repositories.
-     Backend: daz-no/library-api (pom.xml, compose.yaml).
-     Web: daz-no/blog (README.md, package.json, public/).
-     Linux: daz-no/valheim-server-installer (install.sh, lib/, systemd/).
-     Embedded exploration: daz-no/esp32-flight-controller (fork; platformio.ini, firmware/).
--->
+## <img src="./assets/stack-heading.svg?v=classic-text-1" alt="Tech stack" width="210" />
 
 **Languages**
 
@@ -68,17 +56,7 @@ I build practical software and learn by making things. My work spans backend API
   <img src="./assets/badges/git.svg" alt="Git" />
 </p>
 
-**Embedded exploration**
-
-<p>
-  <img src="./assets/badges/cpp.svg" alt="C++" />
-  <img src="./assets/badges/esp32.svg" alt="ESP32" />
-  <img src="./assets/badges/arduino.svg" alt="Arduino" />
-  <img src="./assets/badges/platformio.svg" alt="PlatformIO" />
-  <img src="./assets/badges/freertos.svg" alt="FreeRTOS" />
-</p>
-
-## <img src="./assets/activity-heading.svg" alt="Contribution activity" width="380" />
+## <img src="./assets/activity-heading.svg?v=classic-text-1" alt="Contribution activity" width="380" />
 
 <!-- Generated daily by .github/workflows/contributions.yml and scripts/render_arcade.py. -->
 <div align="center">
