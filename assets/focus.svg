@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="36" viewBox="0 0 620 36" fill="none" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="40" viewBox="0 0 560 40" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">UI/UX design · Backend APIs · Web applications · Linux</title>
-  <desc id="desc">A clean blue focus line reflecting the interests in my GitHub bio.</desc>
-  <path d="M20 18H45M575 18H600" stroke="#20B7E8" stroke-opacity=".35"/>
-  <circle cx="51" cy="18" r="2" fill="#20B7E8"/><circle cx="569" cy="18" r="2" fill="#20B7E8"/>
-  <text x="310" y="23" text-anchor="middle" fill="#20B7E8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">UI/UX design · Backend APIs · Web applications · Linux</text>
+  <desc id="desc">A neon-blue subtitle with a gently blinking terminal cursor, matching the profile banner.</desc>
+  <style>
+    .cursor { animation: blink 1.4s step-end infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+  </style>
+  <rect width="560" height="40" rx="8" fill="#050D1C" />
+  <text x="270" y="25" text-anchor="middle" fill="#20B7E8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">UI/UX design · Backend APIs · Web applications · Linux</text>
+  <path class="cursor" d="M466 15V27" stroke="#20B7E8" stroke-width="2" />
 </svg>

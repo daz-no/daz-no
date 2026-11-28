@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="./assets/profile-banner.svg?v=workshop-1" alt="Ideas into code. Build. Break. Learn. Refine." width="100%" />
+<img src="./assets/profile-banner.svg?v=classic-text-1" alt="Ideas into code. Build. Break. Learn. Refine." width="100%" />
 
-<h1><img src="./assets/intro.svg?v=workshop-1" alt="Hi, I'm Sathnuwan Dassana." width="680" /></h1>
+<h1><img src="./assets/intro.svg?v=classic-text-1" alt="Hi, I'm Sathnuwan Dassana." width="680" /></h1>
 
-<img src="./assets/focus.svg?v=workshop-1" alt="UI/UX design · Backend APIs · Web applications · Linux" width="620" />
+<img src="./assets/focus.svg?v=classic-text-1" alt="UI/UX design · Backend APIs · Web applications · Linux" width="560" />
 
 <p>
-  <a href="https://github.com/daz-no?tab=repositories"><img src="./assets/badges/explore-my-repositories.svg?v=workshop-1" alt="Explore my repositories" /></a>
-  <a href="https://github.com/daz-no?tab=overview"><img src="./assets/badges/follow-my-work-on-github.svg?v=workshop-1" alt="Follow my work on GitHub" /></a>
+  <a href="https://github.com/daz-no?tab=repositories"><img src="./assets/badges/explore-my-repositories.svg?v=classic-text-1" alt="Explore my repositories" /></a>
+  <a href="https://github.com/daz-no?tab=overview"><img src="./assets/badges/follow-my-work-on-github.svg?v=classic-text-1" alt="Follow my work on GitHub" /></a>
 </p>
 
 </div>
 
-## <img src="./assets/about-heading.svg?v=workshop-1" alt="About me" width="205" />
+## <img src="./assets/about-heading.svg?v=classic-text-1" alt="About me" width="180" />
 
 I enjoy experimenting and building practical software, learning by making and breaking things along the way. My work spans UI/UX design, backend APIs, and web applications, and I spend much of my time exploring different Linux tools and features.
 
-## <img src="./assets/stack-heading.svg?v=workshop-1" alt="Tech stack" width="230" />
+## <img src="./assets/stack-heading.svg?v=classic-text-1" alt="Tech stack" width="210" />
 
 **Languages**
 
@@ -56,7 +56,7 @@ I enjoy experimenting and building practical software, learning by making and br
   <img src="./assets/badges/git.svg" alt="Git" />
 </p>
 
-## <img src="./assets/activity-heading.svg?v=workshop-1" alt="Contribution activity" width="380" />
+## <img src="./assets/activity-heading.svg?v=classic-text-1" alt="Contribution activity" width="380" />
 
 <!-- Generated daily by .github/workflows/contributions.yml and scripts/render_arcade.py. -->
 <div align="center">

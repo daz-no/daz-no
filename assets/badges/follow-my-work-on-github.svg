@@ -1,7 +1,2 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="136" height="32" viewBox="0 0 136 32" role="img" aria-labelledby="title">
-  <title id="title">Follow my work on GitHub</title>
-  <rect x=".5" y=".5" width="135" height="31" rx="8" fill="none" stroke="#1B526E"/>
-  <path d="M13 21H16V16H19V11H22V21H25" stroke="#20B7E8" fill="none" stroke-width="1.2" stroke-linejoin="round"/>
-  <text x="36" y="20" fill="#20B7E8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Activity</text>
-  <path d="M109 19L116 12M109 12H116V19" fill="none" stroke="#20B7E8" stroke-width="1.2"/>
-</svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="24" viewBox="0 0 192 24" role="img" aria-label="Follow my work on GitHub"><title>Follow my work on GitHub</title><rect x=".5" y=".5" width="191" height="23" rx="3" fill="#08182E" stroke="#164D78" /><path d="M8 9l3 3-3 3" fill="none" stroke="#20B7E8" stroke-width="1.2" /><text x="18" y="16" fill="#20B7E8" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="11">Follow my work on GitHub</text></svg>

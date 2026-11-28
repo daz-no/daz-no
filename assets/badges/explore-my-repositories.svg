@@ -1,7 +1,2 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="178" height="32" viewBox="0 0 178 32" role="img" aria-labelledby="title">
-  <title id="title">Explore my repositories</title>
-  <path d="M8 .5H169.5L177.5 8.5V23.5L169.5 31.5H8A7.5 7.5 0 0 1 .5 24V8A7.5 7.5 0 0 1 8 .5Z" fill="#0A1A2A" stroke="#1B526E"/>
-  <path d="M13 11H20L22 13H27V22H13ZM13 13H27" stroke="#20B7E8" fill="none" stroke-width="1.2" stroke-linejoin="round"/>
-  <text x="37" y="20" fill="#20B7E8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Repositories</text>
-  <path d="M150 19L157 12M150 12H157V19" fill="none" stroke="#20B7E8" stroke-width="1.2"/>
-</svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="185" height="24" viewBox="0 0 185 24" role="img" aria-label="Explore my repositories"><title>Explore my repositories</title><rect x=".5" y=".5" width="184" height="23" rx="3" fill="#08182E" stroke="#164D78" /><path d="M8 9l3 3-3 3" fill="none" stroke="#20B7E8" stroke-width="1.2" /><text x="18" y="16" fill="#20B7E8" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="11">Explore my repositories</text></svg>

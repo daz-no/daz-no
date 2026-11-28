@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="205" height="36" viewBox="0 0 205 36" role="img" aria-labelledby="title">
-  <title id="title">About me</title>
-  <text x="0" y="25" fill="#4F91B1" font-family="Consolas, monospace" font-size="12" letter-spacing="1">01</text>
-  <path d="M25 12L20 28" stroke="#20B7E8" stroke-opacity=".4"/>
-  <text x="40" y="27" fill="#20B7E8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="-.3">About me</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="36" viewBox="0 0 180 36" role="img" aria-labelledby="title"><title id="title">About me</title><text x="0" y="27" fill="#20B7E8" font-family="Consolas, monospace" font-size="25" font-weight="600">About me</text></svg>

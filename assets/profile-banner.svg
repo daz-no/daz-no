@@ -1,52 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="252" viewBox="0 0 960 252" fill="none" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">Ideas into code. Build. Break. Learn. Refine.</title>
-  <desc id="desc">A blue workshop banner with a custom circuit-cut code emblem and four distinct marks for building, breaking, learning, and refining.</desc>
+  <desc id="desc">A dark editorial banner with a neon-blue accent and an abstract geometric code symbol. Build, break, learn, refine.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="960" y2="252" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0B1C2D"/><stop offset="1" stop-color="#060D18"/>
-    </linearGradient>
-    <linearGradient id="trace" x1="-72" y1="-72" x2="72" y2="72" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#20B7E8" stop-opacity=".8"/><stop offset="1" stop-color="#20B7E8" stop-opacity=".15"/>
-    </linearGradient>
-    <pattern id="lattice" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r=".8" fill="#20B7E8" fill-opacity=".17"/>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#20B7E8" stroke-opacity=".035"/>
     </pattern>
-    <clipPath id="bounds"><rect x=".5" y=".5" width="959" height="251" rx="18"/></clipPath>
+    <clipPath id="bounds"><rect width="960" height="220" rx="16"/></clipPath>
   </defs>
   <g clip-path="url(#bounds)">
-    <rect width="960" height="252" fill="url(#surface)"/>
-    <rect x="606" width="354" height="252" fill="url(#lattice)"/>
-    <path d="M608 0V252" stroke="#20B7E8" stroke-opacity=".07"/>
-    <path d="M42 39H60M42 39V47" stroke="#20B7E8" stroke-width="2"/>
-    <text x="72" y="43" fill="#76ABC5" font-family="Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.4">daz-no / workshop</text>
-    <text x="40" y="116" fill="#20B7E8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.8">Ideas into code.</text>
-    <text x="43" y="147" fill="#76ABC5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">A little curiosity. A lot of making things.</text>
-    <g font-family="Consolas, 'Liberation Mono', monospace" font-size="14" letter-spacing="1.3">
-      <text x="43" y="198" fill="#76ABC5">BUILD.</text>
-      <text x="139" y="198" fill="#20B7E8">BREAK.</text>
-      <text x="235" y="198" fill="#76ABC5">LEARN.</text>
-      <text x="331" y="198" fill="#76ABC5">REFINE.</text>
+    <rect width="960" height="220" fill="#050D1C"/>
+    <rect x="600" width="360" height="220" fill="url(#grid)"/>
+    <path d="M40 48H68" stroke="#20B7E8" stroke-width="3"/>
+    <text x="40" y="119" fill="#20B7E8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.8">Ideas into code.</text>
+    <text x="43" y="167" fill="#5AB6E5" font-family="Consolas, monospace" font-size="13" letter-spacing="2.2">BUILD. BREAK. LEARN. REFINE.</text>
+    <g transform="translate(770 110)">
+      <rect x="-65" y="-65" width="130" height="130" rx="24" transform="rotate(-16)" stroke="#20B7E8" stroke-opacity=".18"/>
+      <rect x="-55" y="-55" width="110" height="110" rx="20" transform="rotate(12)" fill="#0B213C" stroke="#20B7E8" stroke-opacity=".45"/>
+      <path d="M-22-16L-39 0L-22 16M22-16L39 0L22 16M9-25L-9 25" stroke="#20B7E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="83" cy="-62" r="4" fill="#20B7E8"/>
+      <circle cx="-83" cy="62" r="3" fill="#20B7E8" fill-opacity=".5"/>
     </g>
-    <g stroke="#20B7E8" stroke-width="1.5" stroke-linecap="round">
-      <path d="M43 213H100" stroke-opacity=".5"/>
-      <path d="M139 213H161M171 213H196" stroke-opacity=".8"/>
-      <path d="M235 217H252V213H271V209H292" stroke-opacity=".5"/>
-      <path d="M331 213H395" stroke-opacity=".5"/>
-    </g>
-    <circle cx="399" cy="213" r="2.5" fill="#20B7E8"/>
-    <g transform="translate(768 123)">
-      <path d="M-70-72H38L72-38V46L46 72H-44L-72 44V-34" fill="#0B1C2D" stroke="url(#trace)"/>
-      <path d="M-56-58H30L58-30V38L38 58H-38L-58 38V-25" stroke="#20B7E8" stroke-opacity=".17"/>
-      <path d="M-116-34H-88L-72-18M72 18L88 34H120M-18-72V-91H20M-20 72V91H-57" stroke="#20B7E8" stroke-opacity=".32"/>
-      <g fill="#0B1C2D" stroke="#20B7E8" stroke-opacity=".6">
-        <circle cx="-120" cy="-34" r="3"/><circle cx="124" cy="34" r="3"/>
-        <circle cx="24" cy="-91" r="3"/><circle cx="-61" cy="91" r="3"/>
-      </g>
-      <path d="M-24-19L-43 0L-24 19M24-19L43 0L24 19M12-30L3-7M-3 7L-12 30" stroke="#20B7E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M-3-3L3 3" stroke="#74D5EF" stroke-width="2"/>
-      <path d="M-70-59V-72H-57M59 72H72V59" stroke="#20B7E8" stroke-width="2"/>
-    </g>
-    <path d="M42 251H918" stroke="#20B7E8" stroke-opacity=".12"/>
+    <path d="M40 219H920" stroke="#20B7E8" stroke-opacity=".12"/>
   </g>
-  <rect x=".5" y=".5" width="959" height="251" rx="18" stroke="#20B7E8" stroke-opacity=".16"/>
 </svg>
