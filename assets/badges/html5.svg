@@ -1,2 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="24" viewBox="0 0 64 24" role="img" aria-label="HTML5"><title>HTML5</title><rect x=".5" y=".5" width="63" height="23" rx="3" fill="#08182E" stroke="#164D78" /><path d="M8 9l3 3-3 3" fill="none" stroke="#20B7E8" stroke-width="1.2" /><text x="18" y="16" fill="#20B7E8" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="11">HTML5</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="79" height="24" viewBox="0 0 79 24" role="img" aria-label="HTML5">
+  <title>HTML5</title>
+  <rect x=".5" y=".5" width="78" height="23" rx="3" fill="#24292F" stroke="#3D444D"/>
+  <svg x="7" y="4" width="16" height="16" viewBox="0 0 128 128"><path fill="#e44d26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198l-45.019 12.48z"/><path fill="#f16529" d="m64 116.8l36.378-10.086l8.559-95.878H64z"/><path fill="#ebebeb" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692l3.382 37.927H64zm0 35.743l-.061.017l-15.327-4.14l-.979-10.975H33.816l1.928 21.609l28.193 7.826l.063-.017z"/><path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849l-15.35 4.143v14.319l28.215-7.82l.207-2.325l3.234-36.233l.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092l.628-6.978l.329-3.692z"/></svg>
+  <text x="30" y="16" fill="#F0F6FC" font-family="Verdana, Geneva, 'DejaVu Sans', sans-serif" font-size="11">HTML5</text>
+</svg>

@@ -1,2 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="78" height="24" viewBox="0 0 78 24" role="img" aria-label="systemd"><title>systemd</title><rect x=".5" y=".5" width="77" height="23" rx="3" fill="#08182E" stroke="#164D78" /><path d="M8 9l3 3-3 3" fill="none" stroke="#20B7E8" stroke-width="1.2" /><text x="18" y="16" fill="#20B7E8" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="11">systemd</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="24" viewBox="0 0 98 24" role="img" aria-label="systemd">
+  <title>systemd</title>
+  <rect x=".5" y=".5" width="97" height="23" rx="3" fill="#24292F" stroke="#3D444D"/>
+  <svg x="7" y="4" width="24" height="16" viewBox="0 40 128 48"><path fill="#F0F6FC" d="M0 44.65v38.7h14.88V77.4H5.95V50.6h8.93v-5.95zm113.12 0v5.95h8.93v26.8h-8.93v5.95H128v-38.7z"/><path fill="#30d475" d="m66.98 64l26.79-14.88v29.76zm-35.72 0a13.4 13.4 0 1 1 26.79 0a13.4 13.4 0 0 1-26.8 0"/></svg>
+  <text x="38" y="16" fill="#F0F6FC" font-family="Verdana, Geneva, 'DejaVu Sans', sans-serif" font-size="11">systemd</text>
+</svg>
