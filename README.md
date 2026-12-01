@@ -4,6 +4,7 @@
 
 <p>
   <a href="https://github.com/daz-no"><img src="./assets/badges/follow-my-work-on-github.svg" alt="GitHub · @daz-no" height="30" /></a>
+  <a href="https://www.linkedin.com/in/sdassana"><img src="./assets/badges/linkedin.svg" alt="LinkedIn · Sathnuwan Dassana" height="30" /></a>
   <a href="https://github.com/daz-no?tab=repositories"><img src="./assets/badges/explore-my-repositories.svg" alt="Explore my repositories" height="30" /></a>
 </p>
 
@@ -17,7 +18,7 @@ I build web applications with Java, Spring Boot, and MySQL, with a focus on clea
      Spring Data JPA uses spring; Maven uses apachemaven. -->
 <p>
   <a href="https://github.com/syvixor/skills-icons">
-    <img src="https://skills.syvixor.com/api/icons?perline=15&amp;i=java,springboot,php,javascript,html,css3,tailwindcss,mysql,sql,bash,spring,apachemaven,git,docker,linux,ubuntu,systemd" alt="Java, Spring Boot, PHP, JavaScript, HTML5, CSS3, Tailwind CSS, MySQL, SQL, Bash, Spring Data JPA, Maven, Git, Docker, Linux, Ubuntu, systemd" />
+    <img src="https://skills.syvixor.com/api/icons?perline=15&amp;i=java,springboot,php,javascript,html,css3,tailwindcss,mysql,sql,bash,spring,apachemaven,git,docker,linux,ubuntu,systemd" alt="Java, Spring Boot, PHP, JavaScript, HTML5, CSS3, Tailwind CSS, MySQL, SQL, Bash, Spring Data JPA, Maven, Git, Docker, Linux, Ubuntu, systemd" width="680" />
   </a>
 </p>
 

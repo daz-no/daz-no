@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="30" viewBox="0 0 110 30" role="img" aria-labelledby="title">
+  <title id="title">LinkedIn - Sathnuwan Dassana</title>
+  <rect x=".5" y=".5" width="109" height="29" rx="5" fill="#0A66C2" stroke="#247ACF"/>
+  <!-- LinkedIn glyph: Font Awesome Free, CC BY 4.0. https://fontawesome.com/license/free
+       Adapted by scaling and coloring white for this button. -->
+  <svg x="10" y="7" width="16" height="16" viewBox="0 0 448 512" fill="#FFFFFF">
+    <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+  </svg>
+  <text x="34" y="19" fill="#FFFFFF" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">LinkedIn</text>
+  <path d="M93 11H99V17M99 11L92 18" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

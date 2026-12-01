@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="141" height="30" viewBox="0 0 141 30" role="img" aria-labelledby="title">
   <title id="title">Explore my repositories</title>
-  <rect x=".5" y=".5" width="140" height="29" rx="5" fill="#202331" stroke="#3D4057"/>
-  <path d="M11 8H22V21H11Q9 21 9 19V10Q9 8 11 8ZM11 17H22M13 11H18M12 17V21" fill="none" stroke="#ADA9E8" stroke-width="1.2" stroke-linejoin="round"/>
-  <text x="31" y="19" fill="#EBECF5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">Repositories</text>
-  <path d="M123 11L127 15L123 19" fill="none" stroke="#ADA9E8" stroke-width="1.2"/>
+  <rect x=".5" y=".5" width="140" height="29" rx="5" fill="#1B2028" stroke="#3D444D"/>
+  <path d="M11 8H22V21H11Q9 21 9 19V10Q9 8 11 8ZM11 17H22M13 11H18M12 17V21" fill="none" stroke="#58A6FF" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="31" y="19" fill="#F0F6FC" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">Repositories</text>
+  <path d="M123 11L127 15L123 19" fill="none" stroke="#58A6FF" stroke-width="1.2"/>
 </svg>
