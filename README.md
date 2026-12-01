@@ -19,7 +19,7 @@ Backend Development · Full Stack · Linux · Cloud · DevOps
 
 - **Airlux** — Built inventory and manager modules, REST APIs, and dashboards for a business management platform.
 - **[The Cookie](https://github.com/daz-no/blog)** — A recipe-sharing blog with Markdown authoring, comments, likes, and saved recipes.
-- **[Infrastructure & Deployment Projects](https://github.com/daz-no/valheim-server-installer)** — Bash automation and Ubuntu server management for a Valheim dedicated server.
+- **[SwiftDrop](https://github.com/SwiftDrop-Group09)** — A group project for parcel delivery and courier management, with web portals, mobile tracking, and backend services.
 
 <br />
 
