@@ -1,5 +1,5 @@
 <p>
-  <img src="./assets/profile-banner.svg" alt="Sathnuwan Dassana - Software engineering. Building practical software." width="100%" />
+  <img src="./assets/profile-banner.svg?v=terminal-once-v2" alt="Sathnuwan Dassana - Exploring software beyond the code. Full-stack development, Linux, Cloud and DevOps." width="100%" />
 </p>
 
 <p>
