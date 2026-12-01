@@ -2,7 +2,8 @@ name: Update contribution arcade
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    # Every hour, away from the busiest top-of-hour scheduling window.
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -11,6 +12,8 @@ on:
       - "README.md"
       - "scripts/render_arcade.py"
       - "tests/test_render_arcade.py"
+      - "assets/profile-banner.svg"
+      - "assets/ship.svg"
 
 concurrency:
   group: contribution-arcade
@@ -31,11 +34,12 @@ jobs:
           sparse-checkout: |
             scripts
             tests
+            assets
 
       - name: Verify arcade timing and contribution handling
         run: python3 -m unittest discover -s tests -v
 
-      - name: Generate the alien attack from GitHub contributions
+      - name: Generate the fighter attack from GitHub contributions
         env:
           PROFILE_USERNAME: ${{ github.repository_owner }}
         run: >-

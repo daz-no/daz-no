@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Render GitHub contributions with a tiny, continuously strafing alien ship."""
+"""Render GitHub contributions with a tiny, continuously strafing pixel fighter."""
 
 import argparse
+from copy import deepcopy
 from datetime import date, timedelta
 from html.parser import HTMLParser
 import json
 import math
 from pathlib import Path
 import re
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
@@ -20,9 +23,13 @@ PATROL_PERIOD = 20.0  # Seconds per complete up-and-down patrol.
 LASER_SPEED = 450.0  # Pixels per second.
 SHOT_INTERVAL = 0.2  # Seconds between shots (five per second).
 MAX_SHOTS = 20000
+BANNER_PATH = Path(__file__).resolve().parents[1] / "assets" / "profile-banner.svg"
+SHIP_PATH = Path(__file__).resolve().parents[1] / "assets" / "ship.svg"
+# Both variants sit on the same dark surface as the profile banner.
+LEVEL_COLORS = ("#242635", "#414467", "#62669B", "#949BCF", "#CFCCEF")
 PALETTES = {
-    "dark": ("#1C2128", "#073958", "#086B9E", "#0DA2DB", "#20B7E8"),
-    "light": ("#EBEDF0", "#C4EAFF", "#7DD7FF", "#28B8F2", "#0089D0"),
+    "dark": LEVEL_COLORS,
+    "light": LEVEL_COLORS,
 }
 
 
@@ -56,13 +63,24 @@ def fetch_days(username):
         raise ValueError("Invalid GitHub username")
     request = Request(
         f"https://github.com/users/{username}/contributions",
-        headers={"User-Agent": "github-profile-contribution-arcade", "Accept": "text/html"},
+        headers={"User-Agent": "github-profile-contribution-arcade", "Accept": "text/html",
+                 "Cache-Control": "no-cache"},
     )
-    with urlopen(request, timeout=30) as response:
-        parser = CalendarParser()
-        parser.feed(response.read().decode("utf-8"))
-    # Fail before publishing if GitHub changes its calendar markup.
-    return validate_days(parser.days)
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=30) as response:
+                parser = CalendarParser()
+                parser.feed(response.read().decode("utf-8"))
+            # Invalid markup fails before publishing; never invent activity or erase the last SVG.
+            return validate_days(parser.days)
+        except (URLError, TimeoutError, ConnectionError) as error:
+            if isinstance(error, HTTPError):
+                error.close()
+                if error.code not in (429, 500, 502, 503, 504):
+                    raise
+            if attempt == 2:
+                raise
+            sleep(2 ** attempt)
 
 
 def add(parent, tag, text=None, **attrs):
@@ -71,6 +89,18 @@ def add(parent, tag, text=None, **attrs):
     })
     node.text = text
     return node
+
+
+def add_banner_surface(root, width, height):
+    """Embed only the banner's gradient layers, so the generated SVG is self-contained."""
+    banner = ET.parse(BANNER_PATH).getroot()
+    surface = add(root, "svg", id="arcade-surface", width=width, height=height,
+                  viewBox=banner.get("viewBox"), preserveAspectRatio="none", aria_hidden="true")
+    surface.append(deepcopy(banner.find(f"{{{SVG}}}defs")))
+    scene = banner.find(f"{{{SVG}}}g[@clip-path='url(#bounds)']")
+    background = add(surface, "g", clip_path="url(#bounds)")
+    for layer in scene.findall(f"{{{SVG}}}rect"):
+        background.append(deepcopy(layer))
 
 
 def cells_for(days):
@@ -136,19 +166,22 @@ def render(days, username, theme):
     width = GRID_X + (max(cell["column"] for cell in cells) + 1) * COLUMN_STEP + 24
     height = GRID_Y * 2 + 7 * ROW_STEP
     levels = PALETTES[theme]
-    accent = "#20B7E8" if theme == "dark" else "#009CDB"
-    beam_color = "#50C5ED" if theme == "dark" else "#00A9E8"
+    beam_color = "#ECE9FA"
     root = ET.Element(f"{{{SVG}}}svg", {
         "width": str(width), "height": str(height), "viewBox": f"0 0 {width} {height}",
         "role": "img", "aria-labelledby": "arcade-title arcade-description",
         "data-renderer": "clear-reset-v4",
+        "data-theme": "banner-gradient-v3",
+        "data-sprite": "pixel-fighter-v1",
     })
     add(root, "title", f"{username}'s contribution invaders", id="arcade-title")
-    add(root, "desc", "A tiny alien saucer glides smoothly up and down beside the real GitHub "
+    add(root, "desc", "A gray pixel-art fighter with red wings and yellow engine tips glides "
+        "smoothly up and down beside the real GitHub "
         "contribution grid, firing five slow shots per second. Cells take one to four "
         "hits according to activity level, visibly dimming with each hit. The grid resets "
-        "after every active tile is destroyed. Contribution data refreshes daily.",
+        "after every active tile is destroyed. Contribution data refreshes hourly.",
         id="arcade-description")
+    add_banner_surface(root, width, height)
     css = [
         f".loop{{animation-duration:{duration}s;animation-timing-function:linear;animation-iteration-count:infinite}}",
         f"#alien-flight{{animation:ship-patrol {PATROL_PERIOD}s linear infinite}}",
@@ -165,7 +198,8 @@ def render(days, username, theme):
         node = add(grid, "rect", id=f"day-{cell['date']}",
                    x=GRID_X + cell["column"] * COLUMN_STEP,
                    y=GRID_Y + cell["row"] * ROW_STEP,
-                   width=CELL, height=CELL, rx=1.5, fill=levels[cell["level"]])
+                   width=CELL, height=CELL, rx=2.5, fill=levels[cell["level"]],
+                   stroke="#B7C1D5", stroke_opacity=".1", stroke_width=".7")
         add(node, "title", f"{cell['date']}: GitHub activity level {cell['level']} of 4")
         if cell["date"] in hits:
             name = "day-" + cell["date"]
@@ -182,15 +216,9 @@ def render(days, username, theme):
 
     ship = add(root, "g", transform=f"translate({SHIP_X} {ship_y(0)})")
     flight = add(ship, "g", id="alien-flight")
-    # A 27-by-14 pixel saucer, with a dome, cockpit, disc, and right-facing muzzle.
-    sprite = add(flight, "g", id="alien-saucer", shape_rendering="crispEdges")
-    add(sprite, "path", d="M-4-7H4V-5H7V-2H11V0H14V3H8V5H4V7H-4V5H-8V3H-12V0H-10V-2H-7V-5H-4Z",
-        fill=accent)
-    add(sprite, "rect", x=-4, y=-5, width=8, height=3, fill=beam_color)
-    for x in (-6, -1, 4):
-        add(sprite, "rect", x=x, y=1, width=2, height=2, fill=levels[0])
-    add(sprite, "rect", x=13, y=0, width=4, height=2, fill=beam_color)
-    add(sprite, "rect", x=-17, y=0, width=3, height=2, fill=accent, opacity=".65")
+    # Embed the reference fighter as vector pixels; its nose meets the existing muzzle.
+    sprite = add(flight, "g", id="player-ship", shape_rendering="crispEdges")
+    sprite.append(deepcopy(ET.parse(SHIP_PATH).getroot().find(f"{{{SVG}}}g")))
 
     for index, shot in enumerate(shots):
         fire, end = shot["fire"], shot["end"]

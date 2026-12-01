@@ -1,7 +1,10 @@
 """Checks for real activity, continuous movement, and untargeted rapid fire."""
 
 from datetime import date, timedelta
+from io import BytesIO
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 from scripts import render_arcade as arcade
 
@@ -12,6 +15,31 @@ def calendar(first=date(2025, 1, 1), length=365):
 
 
 class ArcadeTests(unittest.TestCase):
+    def test_fetch_recovers_from_a_temporary_github_failure(self):
+        expected = calendar()
+        markup = "".join(f'<td data-date="{day["date"]}" data-level="{day["level"]}"></td>'
+                         for day in expected).encode()
+        with patch.object(arcade, "urlopen", side_effect=[URLError("temporary"), BytesIO(markup)]) as fetch, \
+                patch.object(arcade, "sleep"):
+            self.assertEqual(arcade.fetch_days("daz-no"), expected)
+            self.assertEqual(fetch.call_count, 2)
+
+    def test_fetch_stops_after_repeated_network_failures(self):
+        with patch.object(arcade, "urlopen", side_effect=URLError("unavailable")) as fetch, \
+                patch.object(arcade, "sleep"):
+            with self.assertRaises(URLError):
+                arcade.fetch_days("daz-no")
+            self.assertEqual(fetch.call_count, 3)
+
+    def test_fetch_does_not_retry_a_missing_github_user(self):
+        error = HTTPError("https://github.com", 404, "Not found", {}, None)
+        with patch.object(arcade, "urlopen", side_effect=error) as fetch, \
+                patch.object(arcade, "sleep") as delay:
+            with self.assertRaises(HTTPError):
+                arcade.fetch_days("missing-user")
+            self.assertEqual(fetch.call_count, 1)
+            delay.assert_not_called()
+
     def test_calendar_parser_ignores_unrelated_markup(self):
         parser = arcade.CalendarParser()
         parser.feed('<td data-date="2026-01-01" data-level="3"></td>'
@@ -158,7 +186,11 @@ class ArcadeTests(unittest.TestCase):
                 self.assertIn("animation:none!important", css)
                 self.assertIn("99.99999%{fill:", css)  # Cleared cells restore before the next loop.
                 self.assertFalse(svg.findall(f".//{{{arcade.SVG}}}text"))
-                self.assertFalse(svg.findall(f"./{{{arcade.SVG}}}rect"))  # Transparent, no frame or panel.
+                surface = svg.find(f"{{{arcade.SVG}}}svg[@id='arcade-surface']")
+                self.assertIsNotNone(surface)  # The gradient surface is embedded, not a remote image.
+                self.assertEqual(surface.get("width"), svg.get("width"))
+                self.assertEqual(surface.get("height"), svg.get("height"))
+                self.assertTrue(surface.findall(f".//{{{arcade.SVG}}}radialGradient"))
                 self.assertFalse(svg.findall(f".//{{{arcade.SVG}}}script"))
                 self.assertFalse(svg.findall(f".//{{{arcade.SVG}}}image"))
 

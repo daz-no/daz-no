@@ -1,69 +1,33 @@
-<div align="center">
-
-<h1>Sathnuwan Dassana</h1>
-
-<p><samp>Software engineering &middot; Web applications &middot; Linux</samp></p>
-
 <p>
-  <a href="https://github.com/daz-no?tab=repositories">Repositories</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/daz-no?tab=overview">GitHub activity</a>
+  <img src="./assets/profile-banner.svg" alt="Sathnuwan Dassana - Software engineering. Building practical software." width="100%" />
 </p>
 
-</div>
-
-## About me
-
-I build practical software, from user interfaces to backend services. I enjoy learning by building, testing ideas, and improving the details along the way.
-
-- **Backend development:** Web applications and APIs with Java, Spring Boot, and MySQL.
-- **Frontend & design:** Clear, usable interfaces with an interest in UI/UX.
-- **Linux & tooling:** Exploring system tools and understanding how applications run.
-
-## Tech stack
-
-**Languages**
-
 <p>
-  <img src="./assets/badges/java.svg?v=devicon-1" alt="Java" />
-  <img src="./assets/badges/php.svg?v=devicon-1" alt="PHP" />
-  <img src="./assets/badges/javascript.svg?v=devicon-1" alt="JavaScript" />
-  <img src="./assets/badges/sql.svg?v=devicon-1" alt="SQL" />
-  <img src="./assets/badges/bash.svg?v=devicon-1" alt="Bash" />
+  <a href="https://github.com/daz-no"><img src="./assets/badges/follow-my-work-on-github.svg" alt="GitHub · @daz-no" height="30" /></a>
+  <a href="https://github.com/daz-no?tab=repositories"><img src="./assets/badges/explore-my-repositories.svg" alt="Explore my repositories" height="30" /></a>
 </p>
 
-**Backend & data**
+I build web applications with Java, Spring Boot, and MySQL, with a focus on clear interfaces and reliable backends.
 
+<br />
+
+<img src="./assets/stack-heading.svg" alt="Tech stack" width="230" height="28" />
+
+<!-- Skills Icons API: i selects logos; perline controls the row length.
+     Spring Data JPA uses spring; Maven uses apachemaven. -->
 <p>
-  <img src="./assets/badges/spring-boot.svg?v=devicon-1" alt="Spring Boot" />
-  <img src="./assets/badges/spring-data-jpa.svg?v=devicon-1" alt="Spring Data JPA" />
-  <img src="./assets/badges/mysql.svg?v=devicon-1" alt="MySQL" />
-  <img src="./assets/badges/maven.svg?v=devicon-1" alt="Maven" />
+  <a href="https://github.com/syvixor/skills-icons">
+    <img src="https://skills.syvixor.com/api/icons?perline=15&amp;i=java,springboot,php,javascript,html,css3,tailwindcss,mysql,sql,bash,spring,apachemaven,git,docker,linux,ubuntu,systemd" alt="Java, Spring Boot, PHP, JavaScript, HTML5, CSS3, Tailwind CSS, MySQL, SQL, Bash, Spring Data JPA, Maven, Git, Docker, Linux, Ubuntu, systemd" />
+  </a>
 </p>
 
-**Frontend**
+<br />
 
-<p>
-  <img src="./assets/badges/html5.svg?v=devicon-1" alt="HTML5" />
-  <img src="./assets/badges/css3.svg?v=devicon-1" alt="CSS3" />
-  <img src="./assets/badges/tailwind-css.svg?v=devicon-1" alt="Tailwind CSS" />
-</p>
+<img src="./assets/activity-heading.svg" alt="Contribution activity" width="285" height="28" />
 
-**Tools & systems**
-
-<p>
-  <img src="./assets/badges/git.svg?v=devicon-1" alt="Git" />
-  <img src="./assets/badges/docker.svg?v=devicon-1" alt="Docker" />
-  <img src="./assets/badges/linux.svg?v=devicon-1" alt="Linux" />
-  <img src="./assets/badges/ubuntu.svg?v=devicon-1" alt="Ubuntu" />
-  <img src="./assets/badges/systemd.svg?v=devicon-1" alt="systemd" />
-</p>
-
-## Contribution activity
-
-<!-- Generated daily by .github/workflows/contributions.yml and scripts/render_arcade.py. -->
+<!-- Refreshed hourly from GitHub by .github/workflows/contributions.yml and scripts/render_arcade.py. -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders-dark.svg?style=clear-reset-v4" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=clear-reset-v4" />
-  <img src="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=clear-reset-v4" alt="Animated alien ship clearing my GitHub contribution grid" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders-dark.svg?style=banner-gradient-v3" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=banner-gradient-v3" />
+  <img src="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=banner-gradient-v3" alt="Pixel fighter clearing my real GitHub contribution grid on a purple and blue gradient" width="100%" />
 </picture>
