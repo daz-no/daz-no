@@ -27,7 +27,7 @@ I build web applications with Java, Spring Boot, and MySQL, with a focus on clea
 
 <!-- Refreshed hourly from GitHub by .github/workflows/contributions.yml and scripts/render_arcade.py. -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders-dark.svg?style=transparent-grid-v4" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=transparent-grid-v4" />
-  <img src="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=transparent-grid-v4" alt="Small pixel fighter clearing my real GitHub contribution blocks on a transparent background" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders-dark.svg?style=tetris-refill-v5" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=tetris-refill-v5" />
+  <img src="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=tetris-refill-v5" alt="Small pixel fighter clearing my real GitHub contribution blocks, then rebuilding them with falling tiles as it rises" width="100%" />
 </picture>

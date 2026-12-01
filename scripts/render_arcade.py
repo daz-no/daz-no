@@ -23,6 +23,7 @@ MUZZLE_X = SHIP_X + 17 * SHIP_SCALE  # The sprite's nose is at x=17 before scali
 PATROL_PERIOD = 20.0  # Seconds per complete up-and-down patrol.
 LASER_SPEED = 450.0  # Pixels per second.
 SHOT_INTERVAL = 0.2  # Seconds between shots (five per second).
+REFILL_DROP_DURATION = .6
 MAX_SHOTS = 20000
 SHIP_PATH = Path(__file__).resolve().parents[1] / "assets" / "ship.svg"
 # Color only the cells; the canvas stays transparent on either GitHub theme.
@@ -107,6 +108,37 @@ def ship_y(seconds):
     return top + travel * (1 - math.cos(2 * math.pi * seconds / PATROL_PERIOD)) / 2
 
 
+def refill_plan(cells, shots):
+    """Stack real contribution tiles during a readable upward part of the patrol."""
+    active = sorted((cell for cell in cells if cell["level"]),
+                    key=lambda cell: (cell["column"], -cell["row"]))
+    if not active:
+        return None
+    drained = max(shot["end"] for shot in shots) + .2
+    phase = drained % PATROL_PERIOD
+    cycle_start = math.floor(drained / PATROL_PERIOD) * PATROL_PERIOD
+    minimum = max(2.0, REFILL_DROP_DURATION + (len(active) - 1) / 60)
+    if phase >= PATROL_PERIOD / 2 and PATROL_PERIOD - phase >= minimum:
+        start, end = drained, cycle_start + PATROL_PERIOD
+    else:
+        start = cycle_start + PATROL_PERIOD / 2
+        if start < drained:
+            start += PATROL_PERIOD
+        end = start + PATROL_PERIOD / 2
+
+    if len(active) == 1:
+        drops = [{"cell": active[0], "start": start, "end": end}]
+    else:
+        step = (end - start - REFILL_DROP_DURATION) / (len(active) - 1)
+        drops = [{"cell": cell, "start": start + index * step,
+                  "end": start + index * step + REFILL_DROP_DURATION}
+                 for index, cell in enumerate(active)]
+        # Make the last landing exactly coincide with the top turn and loop boundary.
+        drops[-1]["start"] = end - REFILL_DROP_DURATION
+        drops[-1]["end"] = end
+    return {"start": start, "end": end, "drops": drops}
+
+
 def attack_plan(cells):
     """Fire five slow shots per second until every active cell takes its full damage."""
     width = GRID_X + (max(cell["column"] for cell in cells) + 1) * COLUMN_STEP + 12
@@ -139,17 +171,16 @@ def attack_plan(cells):
         shots.append({"fire": fire, "end": fire + travel / LASER_SPEED,
                       "y": y, "dx": travel, "dy": slope * travel, "cell": target})
         if active and not any(health.values()):
-            # Wait for the final in-flight hit, then finish this smooth patrol.
-            # The loop length follows completion, rather than a fixed timer.
-            finish = max(shot["end"] for shot in shots) + .2
-            duration = math.ceil(finish / PATROL_PERIOD) * PATROL_PERIOD
-            return shots, hits, duration
+            # Stop firing, drain all effects, and finish rebuilding at the normal top turn.
+            return shots, hits, refill_plan(cells, shots)["end"]
     raise ValueError("Unable to clear every active day; refusing to publish an incomplete round")
 
 
 def render(days, username, theme):
     cells = cells_for(days)
     shots, hits, duration = attack_plan(cells)
+    refill = refill_plan(cells, shots)
+    landings = {drop["cell"]["date"]: drop["end"] for drop in refill["drops"]} if refill else {}
     width = GRID_X + (max(cell["column"] for cell in cells) + 1) * COLUMN_STEP + 12
     height = GRID_Y * 2 + 6 * ROW_STEP + CELL
     levels = PALETTES[theme]
@@ -157,17 +188,23 @@ def render(days, username, theme):
     root = ET.Element(f"{{{SVG}}}svg", {
         "width": str(width), "height": str(height), "viewBox": f"0 0 {width} {height}",
         "role": "img", "aria-labelledby": "arcade-title arcade-description",
-        "data-renderer": "clear-reset-v4",
+        "data-renderer": "tetris-refill-v5",
         "data-theme": "transparent-grid-v4",
         "data-sprite": "pixel-fighter-v1",
         "data-sprite-scale": str(SHIP_SCALE),
+        "data-round-duration": str(duration),
     })
+    if refill:
+        root.set("data-refill-start", str(refill["start"]))
+        root.set("data-refill-end", str(refill["end"]))
     add(root, "title", f"{username}'s contribution invaders", id="arcade-title")
     add(root, "desc", "A gray pixel-art fighter with red wings and yellow engine tips glides "
         "smoothly up and down beside the real GitHub "
         "contribution grid, firing five slow shots per second. Cells take one to four "
-        "hits according to activity level, visibly dimming with each hit. The grid resets "
-        "after every active tile is destroyed. Contribution data refreshes hourly.",
+        "hits according to activity level, visibly dimming with each hit. After every "
+        "active tile is destroyed, shooting pauses and the original colors fall back "
+        "into place from left to right while the ship rises. The last tile lands at the "
+        "top turn before the next attack. Contribution data refreshes hourly.",
         id="arcade-description")
     css = [
         f".loop{{animation-duration:{duration}s;animation-timing-function:linear;animation-iteration-count:infinite}}",
@@ -195,10 +232,39 @@ def render(days, username, theme):
             previous = cell["level"]
             for hit, remaining in hits[cell["date"]]:
                 frames.append(f"{percent(hit - .005)}{{fill:{levels[previous]}}}")
-                frames.append(f"{percent(hit)}{{fill:{levels[remaining]}}}")
+                timing = ";animation-timing-function:steps(1,end)" if remaining == 0 else ""
+                frames.append(f"{percent(hit)}{{fill:{levels[remaining]}{timing}}}")
                 previous = remaining
-            frames.append(f"99.99999%{{fill:{levels[previous]}}}100%{{fill:{levels[cell['level']]}}}")
+            frames.append(f"{percent(landings[cell['date']])}{{fill:{levels[cell['level']]};"
+                          "animation-timing-function:linear}")
+            frames.append(f"100%{{fill:{levels[cell['level']]}}}")
             css.append(f"@keyframes {name}{{" + "".join(frames) + "}")
+
+    if refill:
+        definitions = add(root, "defs")
+        clip = add(definitions, "clipPath", id="refill-clip", clipPathUnits="userSpaceOnUse")
+        add(clip, "rect", x=GRID_X, y=GRID_Y,
+            width=max(cell["column"] for cell in cells) * COLUMN_STEP + CELL,
+            height=6 * ROW_STEP + CELL)
+        falling = add(root, "g", id="refill-tiles", clip_path="url(#refill-clip)")
+        for drop in refill["drops"]:
+            cell, start, end = drop["cell"], drop["start"], drop["end"]
+            x = GRID_X + cell["column"] * COLUMN_STEP
+            y = GRID_Y + cell["row"] * ROW_STEP
+            offset = GRID_Y - CELL - 2 - y  # Begin fully above the grid's clipping edge.
+            name = f"refill-{cell['date']}"
+            add(falling, "rect", id=name, x=x, y=y, width=CELL, height=CELL, rx=2,
+                fill=levels[cell["level"]], visibility="hidden", style=f"animation-name:{name}",
+                data_drop_start=str(start), data_drop_end=str(end),
+                **{"class": "loop refill-tile"})
+            # Discrete visibility gates the drop; the transform itself accelerates smoothly.
+            css.append(f"@keyframes {name}{{"
+                       f"0%{{visibility:hidden;transform:translateY({offset}px);"
+                       "animation-timing-function:steps(1,end)}"
+                       f"{percent(start)}{{visibility:visible;transform:translateY({offset}px);"
+                       "animation-timing-function:cubic-bezier(.45,0,1,1)}"
+                       f"{percent(end)}{{visibility:hidden;transform:translateY(0)}}"
+                       "100%{visibility:hidden;transform:translateY(0)}}")
 
     ship = add(root, "g", transform=f"translate({SHIP_X} {ship_y(0)})")
     flight = add(ship, "g", id="alien-flight")
@@ -225,7 +291,8 @@ def render(days, username, theme):
                 add(sparks, "rect", x=x, y=y, width=2, height=2)
             css.append(f"@keyframes impact-{index}{{0%,{percent(end - .005)}{{opacity:0}}"
                        f"{percent(end)}{{opacity:.8}}{percent(end + .12)},100%{{opacity:0}}}}")
-    css.append("@media(prefers-reduced-motion:reduce){*{animation:none!important}.laser,.impact{display:none}}")
+    css.append("@media(prefers-reduced-motion:reduce){*{animation:none!important}"
+               ".laser,.impact,.refill-tile{display:none}}")
     add(root, "style", "\n".join(css))
     return root
 
