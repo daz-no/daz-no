@@ -8,7 +8,19 @@
   <a href="https://github.com/daz-no?tab=repositories"><img src="./assets/badges/explore-my-repositories.svg" alt="Explore my repositories" height="30" /></a>
 </p>
 
-I build web applications with Java, Spring Boot, and MySQL, with a focus on clear interfaces and reliable backends.
+## Hi, I'm a Software Engineering & DevOps enthusiast.
+
+I'm an Information Technology and Management undergraduate at the University of Moratuwa, interested in building, deploying, and maintaining reliable software systems.
+
+**Areas of interest**
+
+Backend Development · Full Stack · Linux · Cloud · DevOps
+
+**Featured projects**
+
+- **Airlux** — Built inventory and manager modules, REST APIs, and dashboards for a business management platform.
+- **[The Cookie](https://github.com/daz-no/blog)** — A recipe-sharing blog with Markdown authoring, comments, likes, and saved recipes.
+- **[Infrastructure & Deployment Projects](https://github.com/daz-no/valheim-server-installer)** — Bash automation and Ubuntu server management for a Valheim dedicated server.
 
 <br />
 
