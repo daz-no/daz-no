@@ -16,20 +16,19 @@ import xml.etree.ElementTree as ET
 
 SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
-GRID_X, GRID_Y, COLUMN_STEP, ROW_STEP, CELL = 72, 32, 16, 16, 12
-SHIP_X, MUZZLE_X = 28, 45
+GRID_X, GRID_Y, COLUMN_STEP, ROW_STEP, CELL = 48, 12, 16, 16, 14
+SHIP_X, SHIP_SCALE = 18, .5
+MUZZLE_X = SHIP_X + 17 * SHIP_SCALE  # The sprite's nose is at x=17 before scaling.
 # Manual tuning: longer patrol = slower ship; lower laser speed = slower bullets.
 PATROL_PERIOD = 20.0  # Seconds per complete up-and-down patrol.
 LASER_SPEED = 450.0  # Pixels per second.
 SHOT_INTERVAL = 0.2  # Seconds between shots (five per second).
 MAX_SHOTS = 20000
-BANNER_PATH = Path(__file__).resolve().parents[1] / "assets" / "profile-banner.svg"
 SHIP_PATH = Path(__file__).resolve().parents[1] / "assets" / "ship.svg"
-# Both variants sit on the same dark surface as the profile banner.
-LEVEL_COLORS = ("#242635", "#414467", "#62669B", "#949BCF", "#CFCCEF")
+# Color only the cells; the canvas stays transparent on either GitHub theme.
 PALETTES = {
-    "dark": LEVEL_COLORS,
-    "light": LEVEL_COLORS,
+    "dark": ("#20242D", "#34384F", "#555F8A", "#8798CA", "#BEC4EB"),
+    "light": ("#EBEDF2", "#DDDEF0", "#B4B9DE", "#8A95C7", "#596AA7"),
 }
 
 
@@ -91,18 +90,6 @@ def add(parent, tag, text=None, **attrs):
     return node
 
 
-def add_banner_surface(root, width, height):
-    """Embed only the banner's gradient layers, so the generated SVG is self-contained."""
-    banner = ET.parse(BANNER_PATH).getroot()
-    surface = add(root, "svg", id="arcade-surface", width=width, height=height,
-                  viewBox=banner.get("viewBox"), preserveAspectRatio="none", aria_hidden="true")
-    surface.append(deepcopy(banner.find(f"{{{SVG}}}defs")))
-    scene = banner.find(f"{{{SVG}}}g[@clip-path='url(#bounds)']")
-    background = add(surface, "g", clip_path="url(#bounds)")
-    for layer in scene.findall(f"{{{SVG}}}rect"):
-        background.append(deepcopy(layer))
-
-
 def cells_for(days):
     first = date.fromisoformat(days[0]["date"])
     sunday = first - timedelta(days=(first.weekday() + 1) % 7)
@@ -122,7 +109,7 @@ def ship_y(seconds):
 
 def attack_plan(cells):
     """Fire five slow shots per second until every active cell takes its full damage."""
-    width = GRID_X + (max(cell["column"] for cell in cells) + 1) * COLUMN_STEP + 24
+    width = GRID_X + (max(cell["column"] for cell in cells) + 1) * COLUMN_STEP + 12
     active = sorted((cell for cell in cells if cell["level"]), key=lambda cell: cell["column"])
     shots, hits = [], {}
     health = {cell["date"]: cell["level"] for cell in active}
@@ -163,16 +150,17 @@ def attack_plan(cells):
 def render(days, username, theme):
     cells = cells_for(days)
     shots, hits, duration = attack_plan(cells)
-    width = GRID_X + (max(cell["column"] for cell in cells) + 1) * COLUMN_STEP + 24
-    height = GRID_Y * 2 + 7 * ROW_STEP
+    width = GRID_X + (max(cell["column"] for cell in cells) + 1) * COLUMN_STEP + 12
+    height = GRID_Y * 2 + 6 * ROW_STEP + CELL
     levels = PALETTES[theme]
-    beam_color = "#ECE9FA"
+    beam_color = "#A9C6EA" if theme == "dark" else "#596FA8"
     root = ET.Element(f"{{{SVG}}}svg", {
         "width": str(width), "height": str(height), "viewBox": f"0 0 {width} {height}",
         "role": "img", "aria-labelledby": "arcade-title arcade-description",
         "data-renderer": "clear-reset-v4",
-        "data-theme": "banner-gradient-v3",
+        "data-theme": "transparent-grid-v4",
         "data-sprite": "pixel-fighter-v1",
+        "data-sprite-scale": str(SHIP_SCALE),
     })
     add(root, "title", f"{username}'s contribution invaders", id="arcade-title")
     add(root, "desc", "A gray pixel-art fighter with red wings and yellow engine tips glides "
@@ -181,7 +169,6 @@ def render(days, username, theme):
         "hits according to activity level, visibly dimming with each hit. The grid resets "
         "after every active tile is destroyed. Contribution data refreshes hourly.",
         id="arcade-description")
-    add_banner_surface(root, width, height)
     css = [
         f".loop{{animation-duration:{duration}s;animation-timing-function:linear;animation-iteration-count:infinite}}",
         f"#alien-flight{{animation:ship-patrol {PATROL_PERIOD}s linear infinite}}",
@@ -198,8 +185,7 @@ def render(days, username, theme):
         node = add(grid, "rect", id=f"day-{cell['date']}",
                    x=GRID_X + cell["column"] * COLUMN_STEP,
                    y=GRID_Y + cell["row"] * ROW_STEP,
-                   width=CELL, height=CELL, rx=2.5, fill=levels[cell["level"]],
-                   stroke="#B7C1D5", stroke_opacity=".1", stroke_width=".7")
+                   width=CELL, height=CELL, rx=2, fill=levels[cell["level"]])
         add(node, "title", f"{cell['date']}: GitHub activity level {cell['level']} of 4")
         if cell["date"] in hits:
             name = "day-" + cell["date"]
@@ -217,13 +203,14 @@ def render(days, username, theme):
     ship = add(root, "g", transform=f"translate({SHIP_X} {ship_y(0)})")
     flight = add(ship, "g", id="alien-flight")
     # Embed the reference fighter as vector pixels; its nose meets the existing muzzle.
-    sprite = add(flight, "g", id="player-ship", shape_rendering="crispEdges")
+    sprite = add(flight, "g", id="player-ship", transform=f"scale({SHIP_SCALE:g})",
+                 shape_rendering="crispEdges")
     sprite.append(deepcopy(ET.parse(SHIP_PATH).getroot().find(f"{{{SVG}}}g")))
 
     for index, shot in enumerate(shots):
         fire, end = shot["fire"], shot["end"]
         beam = add(root, "g", transform=f"translate({MUZZLE_X} {shot['y']})")
-        add(beam, "rect", x=-8, y=-1, width=8, height=2, rx=1, fill=beam_color, opacity=0,
+        add(beam, "rect", x=-5, y=-.5, width=5, height=1, rx=.5, fill=beam_color, opacity=0,
             style=f"animation-name:laser-{index}", **{"class": "loop laser"})
         transform = f"translate({shot['dx']:.4f}px,{shot['dy']:.4f}px)"
         css.append(f"@keyframes laser-{index}{{0%,{percent(fire - .005)}{{opacity:0;transform:translate(0,0)}}"

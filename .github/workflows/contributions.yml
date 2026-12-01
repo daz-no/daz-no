@@ -12,7 +12,6 @@ on:
       - "README.md"
       - "scripts/render_arcade.py"
       - "tests/test_render_arcade.py"
-      - "assets/profile-banner.svg"
       - "assets/ship.svg"
 
 concurrency:

@@ -109,7 +109,7 @@ class ArcadeTests(unittest.TestCase):
         for day in days:
             day["level"] = 0
         days[0]["level"] = 4
-        # First date is Wednesday, so the saucer can hit this close cell repeatedly.
+        # First date is Wednesday, so the fighter can hit this close cell repeatedly.
         svg = arcade.render(days, "daz-no", "dark")
         css = svg.find(f"{{{arcade.SVG}}}style").text
         name = "day-" + days[0]["date"]
@@ -186,11 +186,10 @@ class ArcadeTests(unittest.TestCase):
                 self.assertIn("animation:none!important", css)
                 self.assertIn("99.99999%{fill:", css)  # Cleared cells restore before the next loop.
                 self.assertFalse(svg.findall(f".//{{{arcade.SVG}}}text"))
-                surface = svg.find(f"{{{arcade.SVG}}}svg[@id='arcade-surface']")
-                self.assertIsNotNone(surface)  # The gradient surface is embedded, not a remote image.
-                self.assertEqual(surface.get("width"), svg.get("width"))
-                self.assertEqual(surface.get("height"), svg.get("height"))
-                self.assertTrue(surface.findall(f".//{{{arcade.SVG}}}radialGradient"))
+                self.assertFalse(svg.findall(f"./{{{arcade.SVG}}}rect"))
+                self.assertFalse(svg.findall(f".//{{{arcade.SVG}}}svg"))
+                self.assertFalse(svg.findall(f".//{{{arcade.SVG}}}radialGradient"))
+                self.assertNotIn("background", css)  # Only the grid, ship, and shots paint pixels.
                 self.assertFalse(svg.findall(f".//{{{arcade.SVG}}}script"))
                 self.assertFalse(svg.findall(f".//{{{arcade.SVG}}}image"))
 
