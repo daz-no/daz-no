@@ -17,9 +17,9 @@ Backend Development · Full Stack · Linux · Cloud · DevOps
 
 **Featured projects**
 
-- **[Airlux](https://github.com/trivon-21)** — Built inventory and manager modules, REST APIs, and dashboards for a business management platform.
-- **[SwiftDrop](https://github.com/SwiftDrop-Group09)** — A group project for parcel delivery and courier management, with web portals, mobile tracking, and backend services.
-- **[The Cookie](https://github.com/daz-no/blog)** — A recipe-sharing blog with Markdown authoring, comments, likes, and saved recipes.
+- **[Airlux](https://app.airlux.workers.dev/)** — Built inventory and manager modules, REST APIs, and dashboards for a business management platform.
+- **[SwiftDrop](https://swiftdropdelivery.vercel.app/)** — A group project for parcel delivery and courier management, with web portals, mobile tracking, and backend services.
+- **[The Cookie](https://thecookie.lovestoblog.com/)** — A recipe-sharing blog with Markdown authoring, comments, likes, and saved recipes.
 
 <br />
 
