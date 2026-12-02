@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render GitHub contributions with a tiny, continuously strafing pixel fighter."""
+"""Render GitHub contributions with a tiny, continuously strafing pixel UFO."""
 
 import argparse
 from copy import deepcopy
@@ -18,7 +18,7 @@ SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
 GRID_X, GRID_Y, COLUMN_STEP, ROW_STEP, CELL = 48, 12, 16, 16, 14
 SHIP_X, SHIP_SCALE = 18, .5
-MUZZLE_X = SHIP_X + 17 * SHIP_SCALE  # The sprite's nose is at x=17 before scaling.
+MUZZLE_X = SHIP_X + 17 * SHIP_SCALE  # The UFO's rim reaches x=17 before scaling.
 # Manual tuning: longer patrol = slower ship; lower laser speed = slower bullets.
 PATROL_PERIOD = 20.0  # Seconds per complete up-and-down patrol.
 LASER_SPEED = 450.0  # Pixels per second.
@@ -202,7 +202,7 @@ def render(days, username, theme):
         "role": "img", "aria-labelledby": "arcade-title arcade-description",
         "data-renderer": "tetris-refill-v5",
         "data-theme": "transparent-grid-v4",
-        "data-sprite": "pixel-fighter-v1",
+        "data-sprite": "pixel-ufo-v1",
         "data-sprite-scale": str(SHIP_SCALE),
         "data-round-duration": str(duration),
         "data-calendar-through": days[-1]["date"],
@@ -211,7 +211,7 @@ def render(days, username, theme):
         root.set("data-refill-start", str(refill["start"]))
         root.set("data-refill-end", str(refill["end"]))
     add(root, "title", f"{username}'s contribution invaders", id="arcade-title")
-    add(root, "desc", "A gray pixel-art fighter with red wings and yellow engine tips glides "
+    add(root, "desc", "A silver pixel-art UFO with blue windows and a yellow antenna glides "
         "smoothly up and down beside the real GitHub "
         "contribution grid, firing five slow shots per second. Cells take one to four "
         "hits according to activity level, visibly dimming with each hit. After every "
@@ -283,7 +283,7 @@ def render(days, username, theme):
 
     ship = add(root, "g", transform=f"translate({SHIP_X} {ship_y(0)})")
     flight = add(ship, "g", id="alien-flight")
-    # Embed the reference fighter as vector pixels; its nose meets the existing muzzle.
+    # The UFO's right rim meets the laser origin at the sprite's y=0.
     sprite = add(flight, "g", id="player-ship", transform=f"scale({SHIP_SCALE:g})",
                  shape_rendering="crispEdges")
     sprite.append(deepcopy(ET.parse(SHIP_PATH).getroot().find(f"{{{SVG}}}g")))

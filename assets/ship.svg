@@ -1,12 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="34" height="18" viewBox="-17 -9 34 18" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
-  <title id="title">Pixel fighter ship</title>
-  <desc id="desc">A gray pixel-art fighter with red wing markings and yellow engine tips, recreated from the supplied reference and facing right.</desc>
-  <!-- 2-unit pixels; the nose ends at x=17 to align with the animation's existing muzzle. -->
-  <g transform="rotate(90)">
-    <path fill="#C7C8C5" d="M-1 -17h2v2h-2ZM-1 -13h2v2h-2ZM-1 -9h2v2h-2ZM-1 -7h2v2h-2ZM-1 -5h2v2h-2ZM-5 -1h2v2h-2ZM3 -1h2v2h-2ZM-7 1h2v2h-2ZM-5 1h2v2h-2ZM-3 1h2v2h-2ZM-1 1h2v2h-2ZM1 1h2v2h-2ZM3 1h2v2h-2ZM5 1h2v2h-2ZM-7 3h2v2h-2ZM-5 3h2v2h-2ZM3 3h2v2h-2ZM5 3h2v2h-2ZM-7 5h2v2h-2ZM5 5h2v2h-2ZM-9 7h2v2h-2ZM-7 7h2v2h-2ZM5 7h2v2h-2ZM7 7h2v2h-2ZM-9 9h2v2h-2ZM7 9h2v2h-2Z"/>
-    <path fill="#989B98" d="M-3 -9h2v2h-2ZM1 -9h2v2h-2ZM-3 -7h2v2h-2ZM1 -7h2v2h-2ZM-3 -5h2v2h-2ZM1 -5h2v2h-2ZM-3 -3h2v2h-2ZM-1 -3h2v2h-2ZM1 -3h2v2h-2ZM-3 -1h2v2h-2ZM-1 -1h2v2h-2ZM1 -1h2v2h-2ZM-1 3h2v2h-2ZM-1 5h2v2h-2ZM-7 9h2v2h-2ZM5 9h2v2h-2ZM-9 11h2v2h-2ZM7 11h2v2h-2Z"/>
-    <path fill="#666B68" d="M-1 -15h2v2h-2ZM-1 -11h2v2h-2Z"/>
-    <path fill="#DEDF50" d="M-3 -11h2v2h-2ZM1 -11h2v2h-2ZM-9 13h2v2h-2ZM7 13h2v2h-2Z"/>
-    <path fill="#E9544F" d="M-5 -3h2v2h-2ZM3 -3h2v2h-2ZM-9 15h2v2h-2ZM7 15h2v2h-2Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="18" viewBox="-17 -13 34 18" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
+  <title id="title">Pixel UFO</title>
+  <desc id="desc">A silver pixel-art saucer with two blue windows, a yellow antenna, and three landing pods.</desc>
+  <g transform="translate(-17 -13) scale(2)">
+    <g fill="#303238">
+      <path d="M7 0h3v1H9v1H8V1H7Z"/>
+      <path d="M5 2h7v1h2v2H3V3h2Z"/>
+      <path d="M1 5h15v1h1v1h-1v1H1V7H0V6h1Z"/>
+      <path d="M3 8h3v1H3Z M7 8h3v1H7Z M11 8h3v1H11Z"/>
+    </g>
+    <rect x="8" y="0" width="1" height="1" fill="#F7DB48"/>
+    <path fill="#BFC3C9" d="M5 3h7v1h1v1H4V4h1Z"/>
+    <path fill="#24262B" d="M5 4h3v1H5Z M9 4h3v1H9Z"/>
+    <path fill="#29C2F2" d="M6 4h1v1H6Z M10 4h1v1h-1Z"/>
+    <rect x="2" y="5" width="13" height="1" fill="#81858D"/>
+    <rect x="1" y="6" width="15" height="1" fill="#D1D3D7"/>
+    <path fill="#81858D" d="M4 8h1v1H4Z M8 8h1v1H8Z M12 8h1v1h-1Z"/>
   </g>
 </svg>
