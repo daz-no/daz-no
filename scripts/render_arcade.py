@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
 GRID_X, GRID_Y, COLUMN_STEP, ROW_STEP, CELL = 48, 12, 16, 16, 14
-SHIP_X, SHIP_SCALE = 18, .8
+SHIP_X, SHIP_SCALE = 18, .75
 MUZZLE_X = SHIP_X + 17 * SHIP_SCALE  # The UFO's rim reaches x=17 before scaling.
 # Manual tuning: longer patrol = slower ship; lower laser speed = slower bullets.
 PATROL_PERIOD = 20.0  # Seconds per complete up-and-down patrol.
