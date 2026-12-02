@@ -25,11 +25,11 @@ Backend Development · Full Stack · Linux · Cloud · DevOps
 
 <img src="./assets/stack-heading.svg" alt="Tech stack" width="230" height="28" />
 
-<!-- Skills Icons API: i selects logos; perline controls the row length.
-     Spring Data JPA uses spring; Maven uses apachemaven. -->
+<!-- Verified from Airlux and SwiftDrop development-branch manifests, The Cookie, and the Valheim installer.
+     Skills Icons uses angularjs as the asset ID for the Angular logo. -->
 <p>
   <a href="https://github.com/syvixor/skills-icons">
-    <img src="https://skills.syvixor.com/api/icons?perline=15&amp;i=java,springboot,php,javascript,html,css3,tailwindcss,mysql,sql,bash,spring,apachemaven,git,docker,linux,ubuntu,systemd" alt="Java, Spring Boot, PHP, JavaScript, HTML5, CSS3, Tailwind CSS, MySQL, SQL, Bash, Spring Data JPA, Maven, Git, Docker, Linux, Ubuntu, systemd" width="680" />
+    <img src="https://skills.syvixor.com/api/icons?perline=15&amp;i=typescript,javascript,angularjs,reactjs,nodejs,expressjs,csharp,dotnet,php,dart,flutter,html,css3,tailwindcss,vite,mongodb,mysql,postgresql,firebase,rabbitmq,docker,kubernetes,nginx,githubactions,git,bash,python,linux,ubuntu,systemd" alt="TypeScript, JavaScript, Angular, React, Node.js, Express, C#, .NET, PHP, Dart, Flutter, HTML5, CSS3, Tailwind CSS, Vite, MongoDB, MySQL, PostgreSQL, Firebase, RabbitMQ, Docker, Kubernetes, NGINX, GitHub Actions, Git, Bash, Python, Linux, Ubuntu, systemd" width="680" />
   </a>
 </p>
 
