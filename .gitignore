@@ -1,2 +1,5 @@
 __pycache__/
 *.py[cod]
+
+# Local-only files; never include this folder in commits.
+/.local/
