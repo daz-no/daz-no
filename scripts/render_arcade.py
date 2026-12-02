@@ -3,7 +3,7 @@
 
 import argparse
 from copy import deepcopy
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 import json
 import math
@@ -33,6 +33,15 @@ PALETTES = {
 }
 
 
+class StaleCalendarError(ValueError):
+    """A complete calendar was returned, but it does not reach the requested day."""
+
+
+def utc_today():
+    """Use GitHub's UTC calendar boundary, independent of the runner's timezone."""
+    return datetime.now(timezone.utc).date()
+
+
 class CalendarParser(HTMLParser):
     """Read activity levels from GitHub's public contribution calendar fragment."""
 
@@ -46,7 +55,7 @@ class CalendarParser(HTMLParser):
             self.days.append({"date": attrs["data-date"], "level": int(attrs["data-level"])})
 
 
-def validate_days(days):
+def validate_days(days, expected_last_date=None):
     days = sorted(days, key=lambda day: day["date"])
     if not 350 <= len(days) <= 378:
         raise ValueError("Expected a complete year of GitHub contribution cells")
@@ -55,6 +64,9 @@ def validate_days(days):
         raise ValueError("Contribution levels must be integers from 0 to 4")
     if any(right - left != timedelta(days=1) for left, right in zip(dates, dates[1:])):
         raise ValueError("Contribution dates must be unique and consecutive")
+    if expected_last_date is not None and dates[-1] != expected_last_date:
+        raise StaleCalendarError(
+            f"GitHub calendar ends on {dates[-1]}; expected {expected_last_date} (UTC)")
     return days
 
 
@@ -72,8 +84,8 @@ def fetch_days(username):
                 parser = CalendarParser()
                 parser.feed(response.read().decode("utf-8"))
             # Invalid markup fails before publishing; never invent activity or erase the last SVG.
-            return validate_days(parser.days)
-        except (URLError, TimeoutError, ConnectionError) as error:
+            return validate_days(parser.days, expected_last_date=utc_today())
+        except (URLError, TimeoutError, ConnectionError, StaleCalendarError) as error:
             if isinstance(error, HTTPError):
                 error.close()
                 if error.code not in (429, 500, 502, 503, 504):
@@ -193,6 +205,7 @@ def render(days, username, theme):
         "data-sprite": "pixel-fighter-v1",
         "data-sprite-scale": str(SHIP_SCALE),
         "data-round-duration": str(duration),
+        "data-calendar-through": days[-1]["date"],
     })
     if refill:
         root.set("data-refill-start", str(refill["start"]))
@@ -204,7 +217,8 @@ def render(days, username, theme):
         "hits according to activity level, visibly dimming with each hit. After every "
         "active tile is destroyed, shooting pauses and the original colors fall back "
         "into place from left to right while the ship rises. The last tile lands at the "
-        "top turn before the next attack. Contribution data refreshes hourly.",
+        "top turn before the next attack. Contribution data refreshes every 15 minutes "
+        "from GitHub's UTC calendar.",
         id="arcade-description")
     css = [
         f".loop{{animation-duration:{duration}s;animation-timing-function:linear;animation-iteration-count:infinite}}",
@@ -222,7 +236,8 @@ def render(days, username, theme):
         node = add(grid, "rect", id=f"day-{cell['date']}",
                    x=GRID_X + cell["column"] * COLUMN_STEP,
                    y=GRID_Y + cell["row"] * ROW_STEP,
-                   width=CELL, height=CELL, rx=2, fill=levels[cell["level"]])
+                   width=CELL, height=CELL, rx=2, fill=levels[cell["level"]],
+                   data_level=cell["level"])
         add(node, "title", f"{cell['date']}: GitHub activity level {cell['level']} of 4")
         if cell["date"] in hits:
             name = "day-" + cell["date"]
@@ -304,6 +319,8 @@ def main():
     parser.add_argument("--calendar-json", type=Path, help="Use a saved real GitHub calendar for local previews")
     args = parser.parse_args()
     days = validate_days(json.loads(args.calendar_json.read_text())) if args.calendar_json else fetch_days(args.username)
+    print(f"GitHub calendar: {days[0]['date']} through {days[-1]['date']}; "
+          f"{len(days)} days, {sum(day['level'] > 0 for day in days)} active days")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for theme, suffix in (("light", ""), ("dark", "-dark")):
         path = args.output_dir / f"contribution-invaders{suffix}.svg"

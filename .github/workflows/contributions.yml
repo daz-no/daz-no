@@ -2,8 +2,8 @@ name: Update contribution arcade
 
 on:
   schedule:
-    # Every hour, away from the busiest top-of-hour scheduling window.
-    - cron: "17 * * * *"
+    # Every 15 minutes, away from the busiest top-of-hour scheduling window.
+    - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
   push:
     branches: [main]

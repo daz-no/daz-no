@@ -72,9 +72,41 @@ class ArcadeTests(unittest.TestCase):
         markup = "".join(f'<td data-date="{day["date"]}" data-level="{day["level"]}"></td>'
                          for day in expected).encode()
         with patch.object(arcade, "urlopen", side_effect=[URLError("temporary"), BytesIO(markup)]) as fetch, \
-                patch.object(arcade, "sleep"):
+                patch.object(arcade, "sleep"), \
+                patch.object(arcade, "utc_today", return_value=date(2025, 12, 31)):
             self.assertEqual(arcade.fetch_days("daz-no"), expected)
             self.assertEqual(fetch.call_count, 2)
+
+    def test_fetch_retries_yesterdays_calendar_until_today_is_available(self):
+        today = date(2026, 12, 2)
+        stale = calendar(first=today - timedelta(days=365))
+        fresh = calendar(first=today - timedelta(days=364))
+        def response(days):
+            return BytesIO("".join(f'<td data-date="{day["date"]}" data-level="{day["level"]}"></td>'
+                                   for day in days).encode())
+        with patch.object(arcade, "urlopen", side_effect=[response(stale), response(fresh)]) as fetch, \
+                patch.object(arcade, "sleep"), patch.object(arcade, "utc_today", return_value=today):
+            self.assertEqual(arcade.fetch_days("daz-no"), fresh)
+            self.assertEqual(fetch.call_count, 2)
+
+    def test_fetch_does_not_accept_a_stale_complete_calendar(self):
+        today = date(2026, 12, 2)
+        stale = calendar(first=today - timedelta(days=365))
+        markup = "".join(f'<td data-date="{day["date"]}" data-level="{day["level"]}"></td>'
+                         for day in stale).encode()
+        with patch.object(arcade, "urlopen", side_effect=lambda *args, **kwargs: BytesIO(markup)) as fetch, \
+                patch.object(arcade, "sleep"), patch.object(arcade, "utc_today", return_value=today):
+            with self.assertRaisesRegex(arcade.StaleCalendarError, "expected 2026-12-02"):
+                arcade.fetch_days("daz-no")
+            self.assertEqual(fetch.call_count, 3)
+
+    def test_utc_calendar_boundary_is_independent_of_local_date(self):
+        # At 01:00 in Sri Lanka on December 2, GitHub's UTC day is still December 1.
+        instant = arcade.datetime(2026, 12, 1, 19, 30, tzinfo=arcade.timezone.utc)
+        with patch.object(arcade, "datetime") as clock:
+            clock.now.return_value = instant
+            self.assertEqual(arcade.utc_today(), date(2026, 12, 1))
+            clock.now.assert_called_once_with(arcade.timezone.utc)
 
     def test_fetch_stops_after_repeated_network_failures(self):
         with patch.object(arcade, "urlopen", side_effect=URLError("unavailable")) as fetch, \

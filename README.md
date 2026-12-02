@@ -37,9 +37,9 @@ Backend Development · Full Stack · Linux · Cloud · DevOps
 
 <img src="./assets/activity-heading.svg" alt="Contribution activity" width="285" height="28" />
 
-<!-- Refreshed hourly from GitHub by .github/workflows/contributions.yml and scripts/render_arcade.py. -->
+<!-- Refreshed every 15 minutes from GitHub's UTC calendar by .github/workflows/contributions.yml and scripts/render_arcade.py. -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders-dark.svg?style=tetris-refill-v5" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=tetris-refill-v5" />
-  <img src="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=tetris-refill-v5" alt="Small pixel fighter clearing my real GitHub contribution blocks, then rebuilding them with falling tiles as it rises" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders-dark.svg?style=tetris-refill-v5&amp;refresh=utc-v2" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=tetris-refill-v5&amp;refresh=utc-v2" />
+  <img src="https://raw.githubusercontent.com/daz-no/daz-no/output/contribution-invaders.svg?style=tetris-refill-v5&amp;refresh=utc-v2" alt="Small pixel fighter clearing my real GitHub contribution blocks, then rebuilding them with falling tiles as it rises" width="100%" />
 </picture>
